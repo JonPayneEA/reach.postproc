@@ -351,6 +351,8 @@ Keep these limitations in view:
 - `standard_family_ar_parameters()` returns a published standard point on that family.
 - `standard_family_ar_table()` lists the full published standard catalogue.
 - `fit_ar_from_events()` fits AR coefficients by pooled weighted least squares across event windows only.
+- `fit_arma_from_events()` fits AR and MA coefficients together across event windows, by weighted conditional least squares; `arma_parameters()` builds an ARMA set from coefficients.
+- `ma_invertibility()` checks that an MA part is invertible, so its innovations can be recovered from the errors.
 - `feh_time_to_peak()` and `feh_lag()` estimate FEH catchment response timescales from standard descriptors.
 
 ### Analysis and assessment
@@ -365,6 +367,7 @@ Keep these limitations in view:
 
 - `align_forecast_series()` aligns observed and simulated data.
 - `fixed_lead_ar()` calculates fixed lead-time updates.
+- `fixed_lead_arma()` calculates them for an ARMA set, from the errors and the innovations at each origin; `arma_innovations()` recovers the innovations.
 - `score_lead_times()` calculates forecast-performance metrics.
 - `plot_lead_times()` plots observations, simulations and updates.
 - `single_origin_ar_update()` projects one AR update forward from a single forecast origin.

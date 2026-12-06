@@ -431,6 +431,60 @@ ggplot(response_data, aes(step, response, colour = component)) +
   theme_minimal()
 ```
 
+# Fitting and scoring an ARMA set
+
+`fit_arma_from_events()` fits AR and MA coefficients together from the residuals of a set of
+flood events, as `fit_ar_from_events()` fits AR coefficients alone. Each event is its own
+series: the innovations restart at its start, so no step is related to one in another event.
+The fit minimises the weighted sum of squared innovations, starting from the Hannan-Rissanen
+estimate.
+
+```{r arma-fit}
+set.seed(1)
+arma_event <- function(n, a, b) {
+  r <- rnorm(n + 50)
+  e <- numeric(n + 50)
+  for (t in 2:(n + 50)) e[t] <- a * e[t - 1] + r[t] + b * r[t - 1]
+  e[-(1:50)]
+}
+events <- replicate(20, arma_event(150, 0.9, 0.3), simplify = FALSE)
+
+arma_set <- fit_arma_from_events(events, ar_order = 1, ma_order = 1)
+arma_set@ar@coefficients
+arma_set@ma
+```
+
+The fit is not constrained. Check both parts before use: `assess()` on the AR part, and
+`ma_invertibility()` on the MA part. An MA part is invertible when every zero of its polynomial
+lies inside the unit circle; otherwise the innovations recovered from the errors grow without
+limit, and so do the corrections.
+
+```{r arma-checks}
+ma_invertibility(arma_set)
+```
+
+`fixed_lead_arma()` scores an ARMA set at fixed lead times, as `fixed_lead_ar()` scores an AR
+set, and `score_lead_times()` summarises either. At each origin the forecast starts from the
+latest errors and innovations, with no innovation after it. With no MA part the two give the
+same corrections.
+
+```{r arma-lead}
+errors <- arma_event(400, 0.9, 0.3)
+scored <- fixed_lead_arma(
+  arma_set,
+  data.frame(
+    date_time = seq(as.POSIXct("2024-01-01", tz = "UTC"), by = 900, length.out = 400),
+    observed = 10 + errors,
+    simulated = 10
+  ),
+  lead_times_minutes = c(15, 60, 120)
+)
+score_lead_times(scored)
+```
+
+Delft-FEWS documents MA orders for its error correction module. Confirm that MA terms run in
+the IMFS configuration in hand before relying on an ARMA set operationally.
+
 # Limitations and future development
 
 Base AR models have fixed timescales. They cannot adapt between wet and dry conditions, anticipate future structure operation or remove observation noise. Their output depends on both forecast origin and recent error history.
