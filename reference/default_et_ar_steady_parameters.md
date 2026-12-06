@@ -21,6 +21,15 @@ default_et_ar_steady_parameters(
 
 An AR parameter object.
 
+## Details
+
+The coefficients are the published ones, which are rounded: they sum to
+0.99999994, not 1. The principal root is therefore 0.99999969, and its
+decay about 3.2 million steps, rather than exactly infinite. For an
+exact unit root, build the set with
+[`ar_parameters_from_timescales()`](https://jonpayneea.github.io/reach.postproc/reference/ar_parameters_from_timescales.md)
+and a decay time of `Inf`.
+
 ## Examples
 
 ``` r

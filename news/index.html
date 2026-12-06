@@ -59,7 +59,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">reach.postproc</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.13.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.13.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -85,6 +85,22 @@
       <small>Source: <a href="https://github.com/JonPayneEA/reach.postproc/blob/master/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.13.1" id="reachpostproc-0131">reach.postproc 0.13.1<a class="anchor" aria-label="anchor" href="#reachpostproc-0131"></a></h2>
+<div class="section level3">
+<h3 id="bug-fixes-0-13-1">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-0-13-1"></a></h3>
+<ul><li>
+<code><a href="../reference/standard_family_ar_table.html">standard_family_ar_table()</a></code> no longer fails at long time steps. The family cannot represent a principal decay shorter than about 4.88 steps, so at 60 minutes the “3 hours” set (3 steps) has no member. The table now leaves such rows out and warns, naming them.</li>
+<li>
+<code><a href="../reference/plot_jump_sensitivity.html">plot_jump_sensitivity()</a></code> no longer says an omitted jump was numerically singular when it failed for another reason, such as too little history. The warning now says the projection could not be computed; the reason is in <code>attr(plot, "failed_jumps")</code>, as before.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="tests-0-13-1">Tests<a class="anchor" aria-label="anchor" href="#tests-0-13-1"></a></h3>
+<ul><li>Class checks use <code><a href="https://rconsortium.github.io/S7/reference/S7_inherits.html" class="external-link">S7::S7_inherits()</a></code>. S7 1.0.0 qualifies class names with the package (<code>reach.postproc::ARParameterSet</code>), so <code>inherits(x, "ARParameterSet")</code> no longer matched.</li>
+<li>The infinite-principal-decay ranking test builds an exact unit root. <code><a href="../reference/default_et_ar_steady_parameters.html">default_et_ar_steady_parameters()</a></code>’s published coefficients are rounded, and give a principal decay of about 3.2 million steps; a new test pins that value by closed form, and the help page now says so.</li>
+<li>The jump-sensitivity test reads the plot from the call rather than from <code>expect_warning()</code>, which in testthat edition 3 returns the warning. A new test covers a jump whose modal weights cannot be scaled.</li>
+</ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.13.0" id="reachpostproc-0130">reach.postproc 0.13.0<a class="anchor" aria-label="anchor" href="#reachpostproc-0130"></a></h2>
 <div class="section level3">

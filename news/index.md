@@ -1,5 +1,37 @@
 # Changelog
 
+## reach.postproc 0.13.1
+
+### Bug fixes
+
+- [`standard_family_ar_table()`](https://jonpayneea.github.io/reach.postproc/reference/standard_family_ar_table.md)
+  no longer fails at long time steps. The family cannot represent a
+  principal decay shorter than about 4.88 steps, so at 60 minutes the “3
+  hours” set (3 steps) has no member. The table now leaves such rows out
+  and warns, naming them.
+- [`plot_jump_sensitivity()`](https://jonpayneea.github.io/reach.postproc/reference/plot_jump_sensitivity.md)
+  no longer says an omitted jump was numerically singular when it failed
+  for another reason, such as too little history. The warning now says
+  the projection could not be computed; the reason is in
+  `attr(plot, "failed_jumps")`, as before.
+
+### Tests
+
+- Class checks use
+  [`S7::S7_inherits()`](https://rconsortium.github.io/S7/reference/S7_inherits.html).
+  S7 1.0.0 qualifies class names with the package
+  (`reach.postproc::ARParameterSet`), so `inherits(x, "ARParameterSet")`
+  no longer matched.
+- The infinite-principal-decay ranking test builds an exact unit root.
+  [`default_et_ar_steady_parameters()`](https://jonpayneea.github.io/reach.postproc/reference/default_et_ar_steady_parameters.md)’s
+  published coefficients are rounded, and give a principal decay of
+  about 3.2 million steps; a new test pins that value by closed form,
+  and the help page now says so.
+- The jump-sensitivity test reads the plot from the call rather than
+  from `expect_warning()`, which in testthat edition 3 returns the
+  warning. A new test covers a jump whose modal weights cannot be
+  scaled.
+
 ## reach.postproc 0.13.0
 
 ### New functions

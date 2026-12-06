@@ -61,7 +61,7 @@ principal decay time and the established middle and fast root behaviour."><scrip
 
     <a class="navbar-brand me-2" href="../index.html">reach.postproc</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.13.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.13.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -111,6 +111,14 @@ principal decay time and the established middle and fast root behaviour.</p>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>An AR parameter object.</p>
+    </div>
+    <div class="section level2">
+    <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
+    <p>The coefficients are the published ones, which are rounded: they sum to
+0.99999994, not 1. The principal root is therefore 0.99999969, and its
+decay about 3.2 million steps, rather than exactly infinite. For an exact
+unit root, build the set with <code><a href="ar_parameters_from_timescales.html">ar_parameters_from_timescales()</a></code> and a
+decay time of <code>Inf</code>.</p>
     </div>
 
     <div class="section level2">

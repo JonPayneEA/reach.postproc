@@ -1,8 +1,10 @@
 # Compare TJ-AR sensitivity across jump sizes
 
-Calculate and plot TJ-AR projections for several candidate jump sizes.
-Numerically invalid jumps are omitted from the plot and recorded in the
-returned plot object's `failed_jumps` attribute.
+Calculate and plot TJ-AR projections for several candidate jump sizes. A
+jump that cannot be computed is omitted from the plot and recorded, with
+its reason, in the returned plot object's `failed_jumps` attribute. The
+usual reasons are too little history for the jump, or a modal-weight
+system that cannot be scaled or is numerically singular.
 
 ## Usage
 
@@ -40,8 +42,8 @@ plot_jump_sensitivity(
 
 ## Value
 
-A `ggplot` showing each numerically valid projection. The plot has a
-`failed_jumps` attribute containing any omitted jump sizes and their
+A `ggplot` showing each projection that could be computed. The plot has
+a `failed_jumps` attribute containing any omitted jump sizes and their
 corresponding error messages.
 
 ## Examples
