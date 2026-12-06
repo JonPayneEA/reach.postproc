@@ -298,7 +298,11 @@ standard_family_ar_parameters <- function(principal_decay = c(
 #'   through to [standard_family_ar_parameters()] for every row.
 #'
 #' @returns A `data.table` with the standard label, principal decay, three AR
-#'   coefficients and the three root timescales.
+#'   coefficients and the three root timescales. The family cannot represent
+#'   a principal decay shorter than about 4.88 steps at its default settings,
+#'   so at longer time steps the shortest standard sets have no member: those
+#'   rows are left out, with a warning naming them. At 60 minutes, for
+#'   instance, "3 hours" is 3 steps and is left out.
 #'
 #' @examples
 #' standard_family_ar_table()
@@ -309,8 +313,23 @@ standard_family_ar_table <- function(time_step_minutes = 15) {
     "3 hours", "6 hours", "12 hours", "1 day", "2 days", "4 days",
     "8 days", "16 days", "32 days", "64 days", "Infinite"
   )
-  data.table::rbindlist(lapply(labels, function(label) {
-    parameters <- standard_family_ar_parameters(label, time_step_minutes = time_step_minutes)
+  # The family's shortest principal decay is fixed in steps (see
+  # default_family_ar_parameters()), so a standard set given in hours may
+  # fall below it at a longer time step. Such a set has no member: leave it
+  # out and say so, rather than fail the whole table.
+  omitted <- character()
+  rows <- lapply(labels, function(label) {
+    parameters <- tryCatch(
+      standard_family_ar_parameters(label, time_step_minutes = time_step_minutes),
+      error = function(condition) {
+        if (!grepl("stable positive middle root", conditionMessage(condition))) {
+          stop(condition)
+        }
+        omitted <<- c(omitted, label)
+        NULL
+      }
+    )
+    if (is.null(parameters)) return(NULL)
     data.table::data.table(
       parameter_set = label,
       principal_decay_steps = attr(parameters, "principal_decay_steps"),
@@ -322,5 +341,14 @@ standard_family_ar_table <- function(time_step_minutes = 15) {
       fast_period_steps = attr(parameters, "fast_period_steps"),
       middle_decay_steps = attr(parameters, "middle_decay_steps")
     )
-  }))
+  })
+  if (length(omitted)) {
+    warning(
+      "No default-family member at ", time_step_minutes, " minutes for: ",
+      paste(omitted, collapse = ", "),
+      ". The principal decay is too short for the family at this time step.",
+      call. = FALSE
+    )
+  }
+  data.table::rbindlist(rows)
 }

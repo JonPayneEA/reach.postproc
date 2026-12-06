@@ -24,14 +24,16 @@ plot_jump_sensitivity(
 \item{time_step_minutes}{Minutes represented by one model timestep.}
 }
 \value{
-A \code{ggplot} showing each numerically valid projection. The plot has
+A \code{ggplot} showing each projection that could be computed. The plot has
 a \code{failed_jumps} attribute containing any omitted jump sizes and their
 corresponding error messages.
 }
 \description{
 Calculate and plot TJ-AR projections for several candidate jump sizes.
-Numerically invalid jumps are omitted from the plot and recorded in the
-returned plot object's \code{failed_jumps} attribute.
+A jump that cannot be computed is omitted from the plot and recorded,
+with its reason, in the returned plot object's \code{failed_jumps} attribute.
+The usual reasons are too little history for the jump, or a modal-weight
+system that cannot be scaled or is numerically singular.
 }
 \examples{
 history <- seq(

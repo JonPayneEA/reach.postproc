@@ -268,8 +268,10 @@ assess_jump_size <- function(parameters,
 #' Compare TJ-AR sensitivity across jump sizes
 #'
 #' Calculate and plot TJ-AR projections for several candidate jump sizes.
-#' Numerically invalid jumps are omitted from the plot and recorded in the
-#' returned plot object's `failed_jumps` attribute.
+#' A jump that cannot be computed is omitted from the plot and recorded,
+#' with its reason, in the returned plot object's `failed_jumps` attribute.
+#' The usual reasons are too little history for the jump, or a modal-weight
+#' system that cannot be scaled or is numerically singular.
 #'
 #' @param parameters An AR parameter set.
 #' @param error_history Complete error history supplied newest first.
@@ -277,7 +279,7 @@ assess_jump_size <- function(parameters,
 #' @param steps Positive whole number of forecast steps.
 #' @param time_step_minutes Minutes represented by one model timestep.
 #'
-#' @returns A `ggplot` showing each numerically valid projection. The plot has
+#' @returns A `ggplot` showing each projection that could be computed. The plot has
 #'   a `failed_jumps` attribute containing any omitted jump sizes and their
 #'   corresponding error messages.
 #'
@@ -437,7 +439,7 @@ plot_jump_sensitivity <- function(
   ) {
     stop(
       paste0(
-        "No jump size produced a numerically stable TJ-AR projection.\n",
+        "No jump size produced a TJ-AR projection.\n",
         paste(
           paste0(
             "jump = ",
@@ -491,7 +493,7 @@ plot_jump_sensitivity <- function(
     warning(
       paste0(
         "The following jump sizes were omitted because their TJ-AR ",
-        "systems were numerically singular: ",
+        "projections could not be computed: ",
         paste(
           failed_jumps$jump,
           collapse = ", "
