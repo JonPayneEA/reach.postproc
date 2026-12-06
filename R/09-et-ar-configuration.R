@@ -93,6 +93,12 @@ et_ar_configuration <- function(
 #' Construct the Part 2 steady-condition AR(3) parameters with an infinite
 #' principal decay time and the established middle and fast root behaviour.
 #'
+#' The coefficients are the published ones, which are rounded: they sum to
+#' 0.99999994, not 1. The principal root is therefore 0.99999969, and its
+#' decay about 3.2 million steps, rather than exactly infinite. For an exact
+#' unit root, build the set with [ar_parameters_from_timescales()] and a
+#' decay time of `Inf`.
+#'
 #' @param label Description attached to the parameter set.
 #' @returns An AR parameter object.
 #' @examples

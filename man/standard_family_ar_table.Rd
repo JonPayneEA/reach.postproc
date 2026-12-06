@@ -12,7 +12,11 @@ through to \code{\link[=standard_family_ar_parameters]{standard_family_ar_parame
 }
 \value{
 A \code{data.table} with the standard label, principal decay, three AR
-coefficients and the three root timescales.
+coefficients and the three root timescales. The family cannot represent
+a principal decay shorter than about 4.88 steps at its default settings,
+so at longer time steps the shortest standard sets have no member: those
+rows are left out, with a warning naming them. At 60 minutes, for
+instance, "3 hours" is 3 steps and is left out.
 }
 \description{
 Calculate a reference table of the standard parameter sets. The table is a

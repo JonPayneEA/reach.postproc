@@ -71,9 +71,27 @@ test_that("standard_family_ar_parameters forwards time_step_minutes to the calcu
 })
 
 test_that("standard_family_ar_table forwards time_step_minutes to every row", {
-  table_60 <- standard_family_ar_table(time_step_minutes = 60)
+  # The fast root is -exp(-3), so the middle root 1.765 - z_1 + exp(-3) is
+  # below 1 only when z_1 = exp(-1 / D) > 0.765 + exp(-3) = 0.81479, that is
+  # D > -1 / log(0.81479) = 4.88 steps. At 60 minutes "3 hours" is 3 steps,
+  # so it has no member; "6 hours" is 6 steps and has one.
+  expect_warning(
+    table_60 <- standard_family_ar_table(time_step_minutes = 60),
+    "No default-family member at 60 minutes for: 3 hours\\."
+  )
+  expect_identical(nrow(table_60), 10L)
+  expect_false("3 hours" %in% table_60$parameter_set)
+  expect_equal(table_60[parameter_set == "6 hours", principal_decay_steps], 6)
   expect_equal(
     table_60[parameter_set == "12 hours", principal_decay_steps],
     12
   )
+})
+
+
+test_that("standard_family_ar_table keeps every row at 15 and 30 minutes", {
+  # The shortest set, "3 hours", is 12 steps at 15 minutes and 6 at 30, both
+  # above the family's 4.88-step floor.
+  expect_identical(nrow(standard_family_ar_table(15)), 11L)
+  expect_identical(nrow(standard_family_ar_table(30)), 11L)
 })

@@ -18,6 +18,13 @@ An AR parameter object.
 Construct the Part 2 steady-condition AR(3) parameters with an infinite
 principal decay time and the established middle and fast root behaviour.
 }
+\details{
+The coefficients are the published ones, which are rounded: they sum to
+0.99999994, not 1. The principal root is therefore 0.99999969, and its
+decay about 3.2 million steps, rather than exactly infinite. For an exact
+unit root, build the set with \code{\link[=ar_parameters_from_timescales]{ar_parameters_from_timescales()}} and a
+decay time of \code{Inf}.
+}
 \examples{
 steady <- default_et_ar_steady_parameters()
 root_table(roots(steady))

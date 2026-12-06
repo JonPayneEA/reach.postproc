@@ -70,9 +70,9 @@ test_that("variance weighting rejects a flat (zero-variance) event", {
     "zero variance"
   )
   # equal_event and none don't divide by variance, so a flat event is fine.
-  expect_true(inherits(
+  expect_true(S7::S7_inherits(
     fit_ar_from_events(events, order = 2, weighting = "equal_event"),
-    "ARParameterSet"
+    ARParameterSet
   ))
 })
 
@@ -116,9 +116,9 @@ test_that("minimum_rows_per_parameter rejects a pooled fit with too little data"
     "Only 14 regression rows.*minimum.*30"
   )
   # The same events pass once the floor is lowered deliberately.
-  expect_true(inherits(
+  expect_true(S7::S7_inherits(
     fit_ar_from_events(events, order = 3, minimum_rows_per_parameter = 4),
-    "ARParameterSet"
+    ARParameterSet
   ))
 })
 
@@ -170,7 +170,7 @@ test_that("strict = TRUE returns the fit once assess()'s thresholds are satisfie
     minimum_useful_decay_time = 0, maximum_decay_time = Inf,
     oscillation_ratio = 0, permitted_orders = 2L
   )
-  expect_true(inherits(fitted, "ARParameterSet"))
+  expect_true(S7::S7_inherits(fitted, ARParameterSet))
 })
 
 test_that("fit_ar_from_events output composes with roots() and assess()", {
@@ -183,7 +183,7 @@ test_that("fit_ar_from_events output composes with roots() and assess()", {
   fitted <- fit_ar_from_events(events, order = 2, weighting = "variance")
 
   root_information <- roots(fitted, time_step_minutes = 15)
-  expect_true(inherits(root_information, "CharacteristicRoots"))
+  expect_true(S7::S7_inherits(root_information, CharacteristicRoots))
 
   assessment <- assess(fitted, permitted_orders = c(2L, 3L))
   expect_true(is.logical(assessment@passed))
