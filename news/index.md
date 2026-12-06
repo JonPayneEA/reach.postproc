@@ -1,5 +1,57 @@
 # Changelog
 
+## reach.postproc 0.13.0
+
+### New functions
+
+- [`fit_arma_from_events()`](https://jonpayneea.github.io/reach.postproc/reference/fit_arma_from_events.md):
+  AR and MA coefficients fitted together from event windows, the ARMA
+  counterpart of
+  [`fit_ar_from_events()`](https://jonpayneea.github.io/reach.postproc/reference/fit_ar_from_events.md).
+  Weighted conditional least squares: each event’s innovations restart
+  at its start, and the weights are
+  [`fit_ar_from_events()`](https://jonpayneea.github.io/reach.postproc/reference/fit_ar_from_events.md)’s.
+  The search starts from the Hannan-Rissanen estimate. With
+  `ma_order = 0` it gives
+  [`fit_ar_from_events()`](https://jonpayneea.github.io/reach.postproc/reference/fit_ar_from_events.md)’s
+  fit exactly. It is not constrained, and warns when its MA part is not
+  invertible.
+- `ARMAParameterSet` and
+  [`arma_parameters()`](https://jonpayneea.github.io/reach.postproc/reference/arma_parameters.md):
+  an AR set with its MA coefficients (`b_1`, `b_2`, …), in the additive
+  form
+  [`forecast_arma()`](https://jonpayneea.github.io/reach.postproc/reference/forecast_arma.md)
+  already evaluates.
+- [`ma_invertibility()`](https://jonpayneea.github.io/reach.postproc/reference/ma_invertibility.md):
+  the zeros of an MA part, and whether all lie inside the unit circle.
+- [`arma_innovations()`](https://jonpayneea.github.io/reach.postproc/reference/arma_innovations.md):
+  the innovations an ARMA set recovers from an error series, restarting
+  after each gap.
+- [`fixed_lead_arma()`](https://jonpayneea.github.io/reach.postproc/reference/fixed_lead_arma.md):
+  an ARMA set’s corrections at fixed lead times, as
+  [`fixed_lead_ar()`](https://jonpayneea.github.io/reach.postproc/reference/fixed_lead_ar.md)
+  gives an AR set’s, returned as an `ARLeadTimeResult` for
+  [`score_lead_times()`](https://jonpayneea.github.io/reach.postproc/reference/score_lead_times.md).
+  The correction is linear in the errors and innovations at the origin,
+  so it is worked out for the whole series at once; a year of 15-minute
+  steps takes well under a second. With no MA part it gives
+  [`fixed_lead_ar()`](https://jonpayneea.github.io/reach.postproc/reference/fixed_lead_ar.md)’s
+  corrections exactly.
+
+### Why
+
+- pdmS7’s `7_postprocessing` module is to score a fitted ARMA set as a
+  candidate beside the AR sets (its 0.77.0), as IMFS takes MA terms. A
+  second, narrow exception to this package having no estimator of its
+  own, for the same reason as
+  [`fit_ar_from_events()`](https://jonpayneea.github.io/reach.postproc/reference/fit_ar_from_events.md):
+  fitting to flood events alone, reviewably.
+
+### Documentation
+
+- “AR and ARMA for Flood Forecasting” gains a section on fitting,
+  checking and scoring an ARMA set.
+
 ## reach.postproc 0.12.2
 
 ### Documentation

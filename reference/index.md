@@ -2,6 +2,8 @@
 
 ## All functions
 
+- [`ARMAParameterSet()`](https://jonpayneea.github.io/reach.postproc/reference/ARMAParameterSet.md)
+  : An ARMA parameter set
 - [`align_forecast_series()`](https://jonpayneea.github.io/reach.postproc/reference/align_forecast_series.md)
   : Align observed and simulated forecast series
 - [`aligned_series()`](https://jonpayneea.github.io/reach.postproc/reference/aligned_series.md)
@@ -14,6 +16,10 @@
   : Construct an autoregressive parameter set
 - [`ar_parameters_from_timescales()`](https://jonpayneea.github.io/reach.postproc/reference/ar_parameters_from_timescales.md)
   : Construct AR parameters from root timescales
+- [`arma_innovations()`](https://jonpayneea.github.io/reach.postproc/reference/arma_innovations.md)
+  : Recover the innovations from an error series
+- [`arma_parameters()`](https://jonpayneea.github.io/reach.postproc/reference/arma_parameters.md)
+  : Build an ARMA parameter set from coefficients
 - [`assess()`](https://jonpayneea.github.io/reach.postproc/reference/assess.md)
   : Assess AR parameters against operational root criteria
 - [`assess_jump_size()`](https://jonpayneea.github.io/reach.postproc/reference/assess_jump_size.md)
@@ -54,8 +60,12 @@
   : Estimate FEH time-to-peak from catchment descriptors
 - [`fit_ar_from_events()`](https://jonpayneea.github.io/reach.postproc/reference/fit_ar_from_events.md)
   : Fit AR coefficients by pooling weighted least squares across events
+- [`fit_arma_from_events()`](https://jonpayneea.github.io/reach.postproc/reference/fit_arma_from_events.md)
+  : Fit an ARMA set from event windows
 - [`fixed_lead_ar()`](https://jonpayneea.github.io/reach.postproc/reference/fixed_lead_ar.md)
   : Calculate fixed lead-time AR updates
+- [`fixed_lead_arma()`](https://jonpayneea.github.io/reach.postproc/reference/fixed_lead_arma.md)
+  : Score an ARMA set at fixed lead times
 - [`forecast_ar()`](https://jonpayneea.github.io/reach.postproc/reference/forecast_ar.md)
   : Forecast an autoregressive model-error series
 - [`forecast_arma()`](https://jonpayneea.github.io/reach.postproc/reference/forecast_arma.md)
@@ -72,6 +82,8 @@
   : Lead time series
 - [`logical_et_trigger()`](https://jonpayneea.github.io/reach.postproc/reference/logical_et_trigger.md)
   : Construct an ET-AR trigger from a logical series
+- [`ma_invertibility()`](https://jonpayneea.github.io/reach.postproc/reference/ma_invertibility.md)
+  : Is an MA part invertible?
 - [`plot_ar()`](https://jonpayneea.github.io/reach.postproc/reference/plot_ar.md)
   : Plot AR and ARMA diagnostic objects
 - [`plot_jump_sensitivity()`](https://jonpayneea.github.io/reach.postproc/reference/plot_jump_sensitivity.md)

@@ -383,6 +383,14 @@ Keep these limitations in view:
 - [`fit_ar_from_events()`](https://jonpayneea.github.io/reach.postproc/reference/fit_ar_from_events.md)
   fits AR coefficients by pooled weighted least squares across event
   windows only.
+- [`fit_arma_from_events()`](https://jonpayneea.github.io/reach.postproc/reference/fit_arma_from_events.md)
+  fits AR and MA coefficients together across event windows, by weighted
+  conditional least squares;
+  [`arma_parameters()`](https://jonpayneea.github.io/reach.postproc/reference/arma_parameters.md)
+  builds an ARMA set from coefficients.
+- [`ma_invertibility()`](https://jonpayneea.github.io/reach.postproc/reference/ma_invertibility.md)
+  checks that an MA part is invertible, so its innovations can be
+  recovered from the errors.
 - [`feh_time_to_peak()`](https://jonpayneea.github.io/reach.postproc/reference/feh_time_to_peak.md)
   and
   [`feh_lag()`](https://jonpayneea.github.io/reach.postproc/reference/feh_lag.md)
@@ -407,6 +415,11 @@ Keep these limitations in view:
   aligns observed and simulated data.
 - [`fixed_lead_ar()`](https://jonpayneea.github.io/reach.postproc/reference/fixed_lead_ar.md)
   calculates fixed lead-time updates.
+- [`fixed_lead_arma()`](https://jonpayneea.github.io/reach.postproc/reference/fixed_lead_arma.md)
+  calculates them for an ARMA set, from the errors and the innovations
+  at each origin;
+  [`arma_innovations()`](https://jonpayneea.github.io/reach.postproc/reference/arma_innovations.md)
+  recovers the innovations.
 - [`score_lead_times()`](https://jonpayneea.github.io/reach.postproc/reference/score_lead_times.md)
   calculates forecast-performance metrics.
 - [`plot_lead_times()`](https://jonpayneea.github.io/reach.postproc/reference/plot_lead_times.md)

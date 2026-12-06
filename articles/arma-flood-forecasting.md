@@ -525,6 +525,95 @@ ggplot(response_data, aes(step, response, colour = component)) +
 
 ![](arma-flood-forecasting_files/figure-html/response-components-1.png)
 
+## Fitting and scoring an ARMA set
+
+[`fit_arma_from_events()`](https://jonpayneea.github.io/reach.postproc/reference/fit_arma_from_events.md)
+fits AR and MA coefficients together from the residuals of a set of
+flood events, as
+[`fit_ar_from_events()`](https://jonpayneea.github.io/reach.postproc/reference/fit_ar_from_events.md)
+fits AR coefficients alone. Each event is its own series: the
+innovations restart at its start, so no step is related to one in
+another event. The fit minimises the weighted sum of squared
+innovations, starting from the Hannan-Rissanen estimate.
+
+``` r
+
+set.seed(1)
+arma_event <- function(n, a, b) {
+  r <- rnorm(n + 50)
+  e <- numeric(n + 50)
+  for (t in 2:(n + 50)) e[t] <- a * e[t - 1] + r[t] + b * r[t - 1]
+  e[-(1:50)]
+}
+events <- replicate(20, arma_event(150, 0.9, 0.3), simplify = FALSE)
+
+arma_set <- fit_arma_from_events(events, ar_order = 1, ma_order = 1)
+arma_set@ar@coefficients
+#>      a_1 
+#> 0.886181
+arma_set@ma
+#>       b_1 
+#> 0.3070367
+```
+
+The fit is not constrained. Check both parts before use:
+[`assess()`](https://jonpayneea.github.io/reach.postproc/reference/assess.md)
+on the AR part, and
+[`ma_invertibility()`](https://jonpayneea.github.io/reach.postproc/reference/ma_invertibility.md)
+on the MA part. An MA part is invertible when every zero of its
+polynomial lies inside the unit circle; otherwise the innovations
+recovered from the errors grow without limit, and so do the corrections.
+
+``` r
+
+ma_invertibility(arma_set)
+#> $invertible
+#> [1] TRUE
+#> 
+#> $zeros
+#>    zero_number  zero_real zero_imaginary   modulus
+#>          <int>      <num>          <num>     <num>
+#> 1:           1 -0.3070367              0 0.3070367
+```
+
+[`fixed_lead_arma()`](https://jonpayneea.github.io/reach.postproc/reference/fixed_lead_arma.md)
+scores an ARMA set at fixed lead times, as
+[`fixed_lead_ar()`](https://jonpayneea.github.io/reach.postproc/reference/fixed_lead_ar.md)
+scores an AR set, and
+[`score_lead_times()`](https://jonpayneea.github.io/reach.postproc/reference/score_lead_times.md)
+summarises either. At each origin the forecast starts from the latest
+errors and innovations, with no innovation after it. With no MA part the
+two give the same corrections.
+
+``` r
+
+errors <- arma_event(400, 0.9, 0.3)
+scored <- fixed_lead_arma(
+  arma_set,
+  data.frame(
+    date_time = seq(as.POSIXct("2024-01-01", tz = "UTC"), by = 900, length.out = 400),
+    observed = 10 + errors,
+    simulated = 10
+  ),
+  lead_times_minutes = c(15, 60, 120)
+)
+score_lead_times(scored)
+#>    lead_time_minutes     n mae_simulated mae_updated rmse_simulated
+#>                <num> <int>         <num>       <num>          <num>
+#> 1:                15   398      2.116140   0.7633575       2.655801
+#> 2:                60   395      2.119840   1.6051288       2.661334
+#> 3:               120   391      2.134439   2.0069092       2.673794
+#>    rmse_updated bias_simulated bias_updated improvement_mae improvement_rmse
+#>           <num>          <num>        <num>           <num>            <num>
+#> 1:    0.9663006      0.1372897   0.01615999       1.3527829        1.6895004
+#> 2:    2.0418561      0.1507052   0.06898619       0.5147108        0.6194780
+#> 3:    2.5735304      0.1465460   0.08991968       0.1275302        0.1002631
+```
+
+Delft-FEWS documents MA orders for its error correction module. Confirm
+that MA terms run in the IMFS configuration in hand before relying on an
+ARMA set operationally.
+
 ## Limitations and future development
 
 Base AR models have fixed timescales. They cannot adapt between wet and

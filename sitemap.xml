@@ -15,12 +15,15 @@
 <url><loc>https://jonpayneea.github.io/reach.postproc/authors.html</loc></url>
 <url><loc>https://jonpayneea.github.io/reach.postproc/index.html</loc></url>
 <url><loc>https://jonpayneea.github.io/reach.postproc/news/index.html</loc></url>
+<url><loc>https://jonpayneea.github.io/reach.postproc/reference/ARMAParameterSet.html</loc></url>
 <url><loc>https://jonpayneea.github.io/reach.postproc/reference/align_forecast_series.html</loc></url>
 <url><loc>https://jonpayneea.github.io/reach.postproc/reference/aligned_series.html</loc></url>
 <url><loc>https://jonpayneea.github.io/reach.postproc/reference/alignment_diagnostics.html</loc></url>
 <url><loc>https://jonpayneea.github.io/reach.postproc/reference/apply_ar_update.html</loc></url>
 <url><loc>https://jonpayneea.github.io/reach.postproc/reference/ar_parameters.html</loc></url>
 <url><loc>https://jonpayneea.github.io/reach.postproc/reference/ar_parameters_from_timescales.html</loc></url>
+<url><loc>https://jonpayneea.github.io/reach.postproc/reference/arma_innovations.html</loc></url>
+<url><loc>https://jonpayneea.github.io/reach.postproc/reference/arma_parameters.html</loc></url>
 <url><loc>https://jonpayneea.github.io/reach.postproc/reference/assess.html</loc></url>
 <url><loc>https://jonpayneea.github.io/reach.postproc/reference/assess_jump_size.html</loc></url>
 <url><loc>https://jonpayneea.github.io/reach.postproc/reference/assessment_table.html</loc></url>
@@ -41,7 +44,9 @@
 <url><loc>https://jonpayneea.github.io/reach.postproc/reference/feh_lag.html</loc></url>
 <url><loc>https://jonpayneea.github.io/reach.postproc/reference/feh_time_to_peak.html</loc></url>
 <url><loc>https://jonpayneea.github.io/reach.postproc/reference/fit_ar_from_events.html</loc></url>
+<url><loc>https://jonpayneea.github.io/reach.postproc/reference/fit_arma_from_events.html</loc></url>
 <url><loc>https://jonpayneea.github.io/reach.postproc/reference/fixed_lead_ar.html</loc></url>
+<url><loc>https://jonpayneea.github.io/reach.postproc/reference/fixed_lead_arma.html</loc></url>
 <url><loc>https://jonpayneea.github.io/reach.postproc/reference/forecast_ar.html</loc></url>
 <url><loc>https://jonpayneea.github.io/reach.postproc/reference/forecast_arma.html</loc></url>
 <url><loc>https://jonpayneea.github.io/reach.postproc/reference/forecast_et_ar.html</loc></url>
@@ -51,6 +56,7 @@
 <url><loc>https://jonpayneea.github.io/reach.postproc/reference/index.html</loc></url>
 <url><loc>https://jonpayneea.github.io/reach.postproc/reference/lead_time_series.html</loc></url>
 <url><loc>https://jonpayneea.github.io/reach.postproc/reference/logical_et_trigger.html</loc></url>
+<url><loc>https://jonpayneea.github.io/reach.postproc/reference/ma_invertibility.html</loc></url>
 <url><loc>https://jonpayneea.github.io/reach.postproc/reference/plot_ar.html</loc></url>
 <url><loc>https://jonpayneea.github.io/reach.postproc/reference/plot_jump_sensitivity.html</loc></url>
 <url><loc>https://jonpayneea.github.io/reach.postproc/reference/plot_lead_times.html</loc></url>

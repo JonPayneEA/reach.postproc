@@ -59,7 +59,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">reach.postproc</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.12.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.13.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -85,6 +85,30 @@
       <small>Source: <a href="https://github.com/JonPayneEA/reach.postproc/blob/master/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.13.0" id="reachpostproc-0130">reach.postproc 0.13.0<a class="anchor" aria-label="anchor" href="#reachpostproc-0130"></a></h2>
+<div class="section level3">
+<h3 id="new-functions-0-13-0">New functions<a class="anchor" aria-label="anchor" href="#new-functions-0-13-0"></a></h3>
+<ul><li>
+<code><a href="../reference/fit_arma_from_events.html">fit_arma_from_events()</a></code>: AR and MA coefficients fitted together from event windows, the ARMA counterpart of <code><a href="../reference/fit_ar_from_events.html">fit_ar_from_events()</a></code>. Weighted conditional least squares: each event’s innovations restart at its start, and the weights are <code><a href="../reference/fit_ar_from_events.html">fit_ar_from_events()</a></code>’s. The search starts from the Hannan-Rissanen estimate. With <code>ma_order = 0</code> it gives <code><a href="../reference/fit_ar_from_events.html">fit_ar_from_events()</a></code>’s fit exactly. It is not constrained, and warns when its MA part is not invertible.</li>
+<li>
+<code>ARMAParameterSet</code> and <code><a href="../reference/arma_parameters.html">arma_parameters()</a></code>: an AR set with its MA coefficients (<code>b_1</code>, <code>b_2</code>, …), in the additive form <code><a href="../reference/forecast_arma.html">forecast_arma()</a></code> already evaluates.</li>
+<li>
+<code><a href="../reference/ma_invertibility.html">ma_invertibility()</a></code>: the zeros of an MA part, and whether all lie inside the unit circle.</li>
+<li>
+<code><a href="../reference/arma_innovations.html">arma_innovations()</a></code>: the innovations an ARMA set recovers from an error series, restarting after each gap.</li>
+<li>
+<code><a href="../reference/fixed_lead_arma.html">fixed_lead_arma()</a></code>: an ARMA set’s corrections at fixed lead times, as <code><a href="../reference/fixed_lead_ar.html">fixed_lead_ar()</a></code> gives an AR set’s, returned as an <code>ARLeadTimeResult</code> for <code><a href="../reference/score_lead_times.html">score_lead_times()</a></code>. The correction is linear in the errors and innovations at the origin, so it is worked out for the whole series at once; a year of 15-minute steps takes well under a second. With no MA part it gives <code><a href="../reference/fixed_lead_ar.html">fixed_lead_ar()</a></code>’s corrections exactly.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="why-0-13-0">Why<a class="anchor" aria-label="anchor" href="#why-0-13-0"></a></h3>
+<ul><li>pdmS7’s <code>7_postprocessing</code> module is to score a fitted ARMA set as a candidate beside the AR sets (its 0.77.0), as IMFS takes MA terms. A second, narrow exception to this package having no estimator of its own, for the same reason as <code><a href="../reference/fit_ar_from_events.html">fit_ar_from_events()</a></code>: fitting to flood events alone, reviewably.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="documentation-0-13-0">Documentation<a class="anchor" aria-label="anchor" href="#documentation-0-13-0"></a></h3>
+<ul><li>“AR and ARMA for Flood Forecasting” gains a section on fitting, checking and scoring an ARMA set.</li>
+</ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.12.2" id="reachpostproc-0122">reach.postproc 0.12.2<a class="anchor" aria-label="anchor" href="#reachpostproc-0122"></a></h2>
 <div class="section level3">
