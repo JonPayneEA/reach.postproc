@@ -1,0 +1,17 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# The shared reach.* checks. Tier 1: R CMD check blocks; coverage and lint report only.
+jobs:
+  ci:
+    uses: JonPayneEA/flode_code_styles/.github/workflows/r-package-ci.yaml@main
+    with:
+      tier: 1
