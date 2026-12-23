@@ -1,0 +1,16 @@
+# Checks this package against the family's agreed dependencies. The rules live in
+# flode, under inst/architecture.
+name: Package boundaries
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  boundaries:
+    uses: JonPayneEA/flode/.github/workflows/boundaries.yaml@master
