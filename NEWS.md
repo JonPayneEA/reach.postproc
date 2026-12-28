@@ -1,3 +1,14 @@
+# reach.postproc 0.15.0
+
+- Every result prints a short summary in place of its internals: parameter sets, roots,
+  assessments, forecasts, aligned series, lead-time results, and ET-AR triggers and
+  configurations.
+- `plot()` and `ggplot2::autoplot()` draw roots, AR, TJ-AR and ET-AR forecasts, and lead-time
+  results. The two draw the same chart. `plot_ar()` and `plot_lead_times()` remain, and return what
+  `autoplot()` does.
+- `as.data.frame()` gives the table of any result that holds one.
+- Needs `reach.viz` 0.4.0 and ggplot2 4.0.0. No calculation changes.
+
 # reach.postproc 0.14.0
 
 - The charts are drawn in the `reach.viz` style, which is now needed. Observed is black, simulated

@@ -33,11 +33,12 @@ lead_result <- function(leads) {
 
 test_that("observed, simulated and the leads keep their colours, shortest lead first", {
   p <- plot_lead_times(lead_result(c(30, 120, 60))$leads, data.frame(value = 1))
-  expect_equal(levels(p$data$series), c("observed", "simulated", "t-30", "t-60", "t-120"))
-  drawn <- unique(suppressWarnings(ggplot2::layer_data(p, 1))[c("group", "colour")])
-  expect_equal(drawn$colour[1:2], flood(c("observed", "simulated")))
-  expect_equal(anyDuplicated(drawn$colour), 0)
-  expect_equal(ggplot2::layer_data(p, 2)$colour, flood("threshold"))
+  expect_equal(ggplot2::get_guide_data(p, "colour")$.label,
+               c("observed", "simulated", "t-30", "t-60", "t-120"))
+  drawn <- vapply(1:5, function(i) unique(ggplot2::layer_data(p, i)$colour), "")
+  expect_equal(drawn[1:2], flood(c("observed", "simulated")))
+  expect_equal(anyDuplicated(drawn), 0)
+  expect_equal(ggplot2::layer_data(p, 6)$colour, flood("threshold"))
   expect_equal(anyDuplicated(.group_style(20)), 0)
   expect_false(flood("simulated") %in% .group_style(20)$colour)
 })

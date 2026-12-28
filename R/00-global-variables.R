@@ -18,7 +18,8 @@ NULL
 
 globalVariables(c(
   ".", "arma_error", "component", "jump_label", "contribution_real", "date_time",
+  "display_order",
   "lead_time_hours", "lead_time_minutes", "modal_stability", "observed",
   "plot_imaginary", "plot_real", "response", "root_imaginary", "root_real",
-  "series", "simulated", "stability", "step", "updated", "value"
+  "series", "simulated", "stability", "step", "updated", "value", "x", "y"
 ))

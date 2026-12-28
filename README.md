@@ -373,6 +373,12 @@ Keep these limitations in view:
 - `single_origin_ar_update()` projects one AR update forward from a single forecast origin.
 - `plot_single_origin_update()` plots that single-origin update against the observed and simulated series.
 
+### Any result
+
+- Printing one shows a short summary.
+- `plot()` and `ggplot2::autoplot()` draw roots, AR, TJ-AR and ET-AR forecasts, and lead-time results.
+- `as.data.frame()` gives the table of a result that holds one.
+
 ### Result accessors
 
 - `root_table()` returns root diagnostics.
