@@ -211,22 +211,27 @@ plot_single_origin_update <- function(x, include_ar_error = FALSE) {
     x[, required_columns, with = FALSE],
     id.vars = "date_time", variable.name = "series", value.name = "value"
   )
-  p <- ggplot2::ggplot(long, ggplot2::aes(date_time, value, colour = series)) +
-    ggplot2::geom_line(linewidth = 1) +
-    ggplot2::theme_minimal() +
-    ggplot2::labs(x = "Date", y = "Value", colour = NULL)
+  names <- c("observed", "simulated", "updated")
+  p <- ggplot2::ggplot(long, ggplot2::aes(date_time, value, colour = series, linetype = series)) +
+    ggplot2::geom_line(linewidth = 0.8) +
+    ggplot2::labs(x = NULL, y = "Value") +
+    reach.viz::theme_flood()
 
   origin_date_time <- attr(x, "origin_date_time")
   if (!is.null(origin_date_time)) {
     p <- p + ggplot2::geom_vline(
-      xintercept = origin_date_time, linetype = "dashed", colour = "grey40"
-    )
+      xintercept = origin_date_time, linetype = "dashed", colour = .colour("guide")
+    ) + ggplot2::labs(subtitle = "Dashed: the forecast origin")
   }
   if (include_ar_error) {
     p <- p + ggplot2::geom_line(
-      data = x, ggplot2::aes(date_time, ar_error),
-      colour = "grey50", linetype = "dotted", inherit.aes = FALSE
+      data = x, ggplot2::aes(date_time, ar_error, colour = "AR correction",
+                             linetype = "AR correction"),
+      linewidth = 0.7, inherit.aes = FALSE
     )
+    names <- c(names, "AR correction")
   }
-  p
+  n <- seq_along(names)
+  p + .series_scales(names, .colour(c("observed", "simulated", "updated", "soft"))[n],
+                     c("solid", "solid", "solid", "dotted")[n])
 }

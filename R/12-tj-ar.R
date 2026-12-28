@@ -458,28 +458,19 @@ plot_jump_sensitivity <- function(
     results
   )
   
+  data[, jump_label := factor(paste("Jump", jump), levels = paste("Jump", sort(unique(jump))))]
+  names <- levels(data$jump_label)
+  style <- .group_style(length(names))
   plot <- ggplot2::ggplot(
     data,
-    ggplot2::aes(
-      x = lead_time_hours,
-      y = ar_error,
-      colour = factor(
-        jump
-      )
-    )
+    ggplot2::aes(lead_time_hours, ar_error, colour = jump_label, linetype = jump_label)
   ) +
-    ggplot2::geom_hline(
-      yintercept = 0,
-      colour = "grey70"
-    ) +
-    ggplot2::geom_line() +
-    ggplot2::theme_minimal() +
-    ggplot2::labs(
-      x = "Lead time, hours",
-      y = "Projected error",
-      colour = "Jump"
-    )
-  
+    ggplot2::geom_hline(yintercept = 0, colour = .colour("guide")) +
+    ggplot2::geom_line(linewidth = 0.7) +
+    .series_scales(names, style$colour, style$lty) +
+    ggplot2::labs(x = "Lead time (hours)", y = "Projected error") +
+    reach.viz::theme_flood()
+
   attr(
     plot,
     "failed_jumps"
