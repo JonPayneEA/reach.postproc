@@ -8,11 +8,12 @@
 # Created:      2026-09-24
 # Modified:     2026-10-02 - JP: added mandatory governance header block;
 #               gave lead_time_series() a runnable example.
+#               2026-12-28 - JP: drew the charts in the reach.viz style.
 # Tier:         2
 # Inputs:       Package result objects (CharacteristicRoots, ARForecast,
 #               ARLeadTimeResult, etc.).
 # Outputs:      Copied data.table extracts and ggplot objects.
-# Dependencies: data.table, ggplot2.
+# Dependencies: data.table, ggplot2, reach.viz.
 # ============================================================ #
 
 #' Root table
@@ -105,8 +106,52 @@ alignment_diagnostics<-function(x)data.table::copy(x@diagnostics)
 #' head(lead_time_series(result))
 #' @export
 lead_time_series<-function(x)data.table::copy(x@series)
-S7::method(plot_ar,CharacteristicRoots)<-function(x,...,root_definition=c("modal","lag"),show_labels=TRUE,maximum_plot_limit=NULL){root_definition<-match.arg(root_definition);d<-data.table::copy(x@table);if(root_definition=="modal"){d[,`:=`(plot_real=root_real,plot_imaginary=root_imaginary,stability=modal_stability)];subtitle<-"EA modal roots: stable region is inside the unit circle"}else{d[,`:=`(plot_real=lag_root_real,plot_imaginary=lag_root_imaginary,stability=lag_stability)];subtitle<-"Reciprocal lag roots: stable region is outside the unit circle"};a<-seq(0,2*pi,length.out=721L);circle<-data.table::data.table(x=cos(a),y=sin(a));limit<-1.1*max(1,abs(d$plot_real),abs(d$plot_imaginary));if(!is.null(maximum_plot_limit))limit<-min(limit,maximum_plot_limit);p<-ggplot2::ggplot()+ggplot2::geom_polygon(data=circle,ggplot2::aes(x,y,group=1),fill="grey95",colour="grey45")+ggplot2::geom_hline(yintercept=0,colour="grey75")+ggplot2::geom_vline(xintercept=0,colour="grey75")+ggplot2::geom_point(data=d,ggplot2::aes(plot_real,plot_imaginary,colour=stability),size=3.5)+ggplot2::scale_colour_manual(values=c(Stable="#00703C",Marginal="#F47738",Unstable="#D4351C"),drop=FALSE)+ggplot2::coord_fixed(xlim=c(-limit,limit),ylim=c(-limit,limit),expand=FALSE)+ggplot2::theme_minimal()+ggplot2::labs(title="Characteristic roots",subtitle=subtitle,x="Real component",y="Imaginary component",colour=NULL);if(show_labels)p<-p+ggplot2::geom_text(data=d,ggplot2::aes(plot_real,plot_imaginary,label=display_order),nudge_y=.05*limit,show.legend=FALSE);attr(p,"unit_circle_data")<-circle;p}
-S7::method(plot_ar,ARForecast)<-function(x,...)ggplot2::ggplot(x@series,ggplot2::aes(lead_time_hours,ar_error))+ggplot2::geom_hline(yintercept=0,colour="grey70")+ggplot2::geom_line(colour="#005EA5")+ggplot2::theme_minimal()+ggplot2::labs(x="Lead time, hours",y="Projected error")
+S7::method(plot_ar, CharacteristicRoots) <- function(x, ..., root_definition = c("modal", "lag"),
+                                                     show_labels = TRUE,
+                                                     maximum_plot_limit = NULL) {
+  root_definition <- match.arg(root_definition)
+  d <- data.table::copy(x@table)
+  if (root_definition == "modal") {
+    d[, `:=`(plot_real = root_real, plot_imaginary = root_imaginary, stability = modal_stability)]
+    subtitle <- "EA modal roots: stable region is inside the unit circle"
+  } else {
+    d[, `:=`(plot_real = lag_root_real, plot_imaginary = lag_root_imaginary,
+             stability = lag_stability)]
+    subtitle <- "Reciprocal lag roots: stable region is outside the unit circle"
+  }
+  a <- seq(0, 2 * pi, length.out = 721L)
+  circle <- data.table::data.table(x = cos(a), y = sin(a))
+  limit <- 1.1 * max(1, abs(d$plot_real), abs(d$plot_imaginary))
+  if (!is.null(maximum_plot_limit)) limit <- min(limit, maximum_plot_limit)
+  p <- ggplot2::ggplot() +
+    ggplot2::geom_polygon(data = circle, ggplot2::aes(x, y, group = 1), fill = .colour("inside"),
+                          colour = .colour("guide")) +
+    ggplot2::geom_hline(yintercept = 0, colour = .colour("guide"), linewidth = 0.3) +
+    ggplot2::geom_vline(xintercept = 0, colour = .colour("guide"), linewidth = 0.3) +
+    ggplot2::geom_point(data = d, ggplot2::aes(plot_real, plot_imaginary, colour = stability,
+                                               shape = stability),
+                        size = 3.5, show.legend = TRUE) +
+    .status_scales() +
+    ggplot2::coord_fixed(xlim = c(-limit, limit), ylim = c(-limit, limit), expand = FALSE) +
+    ggplot2::labs(title = "Characteristic roots", subtitle = subtitle, x = "Real component",
+                  y = "Imaginary component") +
+    reach.viz::theme_flood(grid = "xy")
+  if (show_labels) {
+    p <- p + ggplot2::geom_text(data = d, ggplot2::aes(plot_real, plot_imaginary,
+                                                       label = display_order),
+                                colour = .colour("ink"), nudge_y = .06 * limit,
+                                show.legend = FALSE)
+  }
+  attr(p, "unit_circle_data") <- circle
+  p
+}
+S7::method(plot_ar, ARForecast) <- function(x, ...) {
+  ggplot2::ggplot(x@series, ggplot2::aes(lead_time_hours, ar_error)) +
+    ggplot2::geom_hline(yintercept = 0, colour = .colour("guide")) +
+    ggplot2::geom_line(colour = .colour("updated"), linewidth = 0.8) +
+    ggplot2::labs(title = "Projected error", x = "Lead time (hours)", y = "Projected error") +
+    reach.viz::theme_flood()
+}
 #' Plot fixed lead-time observations, simulations and updates
 #'
 #' Create a `ggplot2` time-series comparison for all evaluated lead times.
@@ -136,4 +181,29 @@ S7::method(plot_ar,ARForecast)<-function(x,...)ggplot2::ggplot(x@series,ggplot2:
 #' )
 #' plot_lead_times(result)
 #' @export
-plot_lead_times<-function(x,thresholds=NULL,common_period_only=TRUE){d<-lead_time_series(x);base<-unique(d[,.(date_time=date_time,observed=observed,simulated=simulated)]);long<-data.table::melt(base,id.vars="date_time",variable.name="series",value.name="value");long<-data.table::rbindlist(list(long,d[,.(date_time=date_time,series=paste0("t-",lead_time_minutes),value=updated)]));p<-ggplot2::ggplot(long,ggplot2::aes(date_time,value,colour=series))+ggplot2::geom_line()+ggplot2::theme_minimal()+ggplot2::labs(x="Date",y="Value",colour=NULL);if(!is.null(thresholds)){th<-as_dt_copy(thresholds);p<-p+ggplot2::geom_hline(data=th,ggplot2::aes(yintercept=value),linetype="dashed",colour="darkred")};p}
+plot_lead_times <- function(x, thresholds = NULL, common_period_only = TRUE) {
+  d <- lead_time_series(x)
+  base <- unique(d[, .(date_time = date_time, observed = observed, simulated = simulated)])
+  long <- data.table::melt(base, id.vars = "date_time", variable.name = "series",
+                           value.name = "value")
+  leads <- sort(unique(d$lead_time_minutes))
+  long <- data.table::rbindlist(list(
+    long, d[, .(date_time = date_time, series = paste0("t-", lead_time_minutes), value = updated)]
+  ))
+  # The shortest lead first in the key.
+  names <- c("observed", "simulated", paste0("t-", leads))
+  long[, series := factor(series, levels = names)]
+  style <- .group_style(length(leads))
+  p <- ggplot2::ggplot(long, ggplot2::aes(date_time, value, colour = series, linetype = series)) +
+    ggplot2::geom_line(linewidth = 0.7) +
+    .series_scales(names, c(.colour(c("observed", "simulated")), style$colour),
+                   c("solid", "solid", style$lty)) +
+    ggplot2::labs(x = NULL, y = "Value") +
+    reach.viz::theme_flood()
+  if (!is.null(thresholds)) {
+    th <- as_dt_copy(thresholds)
+    p <- p + ggplot2::geom_hline(data = th, ggplot2::aes(yintercept = value), linetype = "dashed",
+                                 colour = .colour("threshold"), linewidth = 0.7)
+  }
+  p
+}

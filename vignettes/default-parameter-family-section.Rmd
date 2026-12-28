@@ -290,10 +290,10 @@ unit_circle <- data.table::data.table(x = cos(angle), y = sin(angle))
 ggplot() +
   geom_polygon(
     data = unit_circle, aes(x, y, group = 1),
-    fill = "grey95", colour = "grey45"
+    fill = reach.viz::flood_colours("rule"), colour = reach.viz::flood_colours("reference")
   ) +
-  geom_hline(yintercept = 0, colour = "grey75") +
-  geom_vline(xintercept = 0, colour = "grey75") +
+  geom_hline(yintercept = 0, colour = reach.viz::flood_colours("reference"), linewidth = 0.3) +
+  geom_vline(xintercept = 0, colour = reach.viz::flood_colours("reference"), linewidth = 0.3) +
   geom_point(
     data = family_roots,
     aes(
@@ -305,9 +305,10 @@ ggplot() +
     size = 3
   ) +
   coord_fixed() +
-  theme_minimal() +
+  reach.viz::scale_colour_flood() +
+  reach.viz::theme_flood(grid = "xy") +
   labs(
-    x = "Real component", y = "Imaginary component", colour = "Parameter set",
+    x = "Real component", y = "Imaginary component",
     title = "Roots of five standard default-family members"
   )
 ```

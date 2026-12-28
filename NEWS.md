@@ -1,3 +1,11 @@
+# reach.postproc 0.14.0
+
+- The charts are drawn in the `reach.viz` style, which is now needed. Observed is black, simulated
+  blue and updated orange, as in the other packages. No result changes.
+- `plot_ar()` gives each verdict on a root its own shape as well as its colour.
+- `plot_lead_times()` lists the leads from shortest to longest.
+- `plot_single_origin_update()` names the AR correction in the key when it is drawn.
+
 # reach.postproc 0.13.1
 
 ## Bug fixes

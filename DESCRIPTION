@@ -1,6 +1,6 @@
 Package: reach.postproc
 Title: Flood Forecast Error Post-Processing
-Version: 0.13.1
+Version: 0.14.0
 Authors@R: person("Jonathan", "Payne", role = c("aut", "cre"), email = "jonathan.payne@example.org")
 Description: Transparent autoregressive and autoregressive moving-average
     post-processing for flood forecasts. Provides characteristic-root analysis,
@@ -14,6 +14,7 @@ Imports:
     S7 (>= 0.2.0),
     data.table (>= 1.15.0),
     ggplot2 (>= 3.5.0),
+    reach.viz (>= 0.3.0),
     stats,
     utils
 Suggests:
@@ -21,6 +22,8 @@ Suggests:
     rmarkdown,
     testthat (>= 3.2.0),
     htmltools
+Remotes:
+    JonPayneEA/reach.viz
 Config/Needs/website:
     pkgdown
 Config/testthat/edition: 3

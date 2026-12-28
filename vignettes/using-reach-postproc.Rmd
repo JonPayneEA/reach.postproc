@@ -163,11 +163,12 @@ components <- decompose_ar(
 )
 
 ggplot(components, aes(lead_time_hours, contribution_real,
-                       colour = factor(root_number))) +
-  geom_hline(yintercept = 0, colour = "grey70") +
-  geom_line() +
-  theme_minimal() +
-  labs(colour = "Root", x = "Lead time, hours", y = "Contribution")
+                       colour = paste("Root", root_number))) +
+  geom_hline(yintercept = 0, colour = reach.viz::flood_colours("reference")) +
+  geom_line(linewidth = 0.7) +
+  reach.viz::scale_colour_flood() +
+  reach.viz::theme_flood() +
+  labs(x = "Lead time (hours)", y = "Contribution")
 ```
 
 # Prepare reproducible event data
@@ -305,9 +306,10 @@ response_data <- response_components(
 )
 
 ggplot(response_data, aes(step, response, colour = component)) +
-  geom_hline(yintercept = 0, colour = "grey70") +
-  geom_line() +
-  theme_minimal()
+  geom_hline(yintercept = 0, colour = reach.viz::flood_colours("reference")) +
+  geom_line(linewidth = 0.7) +
+  reach.viz::scale_colour_flood() +
+  reach.viz::theme_flood()
 ```
 
 # Export outputs
