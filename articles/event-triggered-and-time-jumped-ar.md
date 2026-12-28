@@ -105,7 +105,7 @@ config <- et_ar_configuration(steady,event,trigger,metadata=list(response_time_s
 simulation <- 0.7 + 1.2*exp(-((seq_along(rainfall)-25)/7)^2)
 result <- forecast_et_ar(config,c(.2,.19,.18),simulation,time_step_minutes=15)
 series <- et_ar_series(result)
-ggplot(series,aes(lead_time_minutes/60,updated,colour=parameter_state))+geom_line()+geom_vline(xintercept=series$lead_time_minutes[result$switch_step]/60,linetype="dashed")+theme_minimal()+labs(x="Lead time, hours",y="Updated value",colour="Parameters")
+ggplot(series,aes(lead_time_minutes/60,updated,colour=parameter_state))+geom_line(linewidth=0.8)+geom_vline(xintercept=series$lead_time_minutes[result$switch_step]/60,linetype="dashed",colour=reach.viz::flood_colours("reference"))+reach.viz::scale_colour_flood()+reach.viz::theme_flood()+labs(x="Lead time (hours)",y="Updated value")
 ```
 
 ![](event-triggered-and-time-jumped-ar_files/figure-html/rainfall-trigger-1.png)
