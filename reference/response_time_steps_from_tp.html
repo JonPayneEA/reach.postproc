@@ -65,7 +65,7 @@ catchment itself takes to reach peak flow."><script type="module">
 
     <a class="navbar-brand me-2" href="../index.html">reach.postproc</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.14.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.15.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -164,13 +164,8 @@ check it with <code><a href="assess.html">assess()</a></code> and against histor
 <span class="r-in"><span><span class="fu"><a href="event_ar_parameters.html">event_ar_parameters</a></span><span class="op">(</span></span></span>
 <span class="r-in"><span>  response_time_steps <span class="op">=</span> <span class="fu">response_time_steps_from_tp</span><span class="op">(</span><span class="fl">12</span>, time_step_minutes <span class="op">=</span> <span class="fl">15</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;reach.postproc::ARParameterSet&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  @ coefficients   : Named num [1:3] 1.7547 -0.7183 -0.0402</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  .. - attr(*, "names")= chr [1:3] "a_1" "a_2" "a_3"</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  @ order          : int 3</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  @ sign_convention: chr "Deltares"</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  @ order_tolerance: num 1e-10</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  @ label          : chr "ET-AR event parameters"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> AR parameter set: ET-AR event parameters, AR(3)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   a_1 = 1.75474, a_2 = -0.718295, a_3 = -0.0402348 (Deltares signs)</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># From FEH catchment descriptors, rather than a guessed time-to-peak:</span></span></span>
 <span class="r-in"><span><span class="va">catchment_tp</span> <span class="op">&lt;-</span> <span class="fu"><a href="feh_time_to_peak.html">feh_time_to_peak</a></span><span class="op">(</span></span></span>

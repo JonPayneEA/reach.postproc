@@ -1,5 +1,22 @@
 # Changelog
 
+## reach.postproc 0.15.0
+
+- Every result prints a short summary in place of its internals:
+  parameter sets, roots, assessments, forecasts, aligned series,
+  lead-time results, and ET-AR triggers and configurations.
+- [`plot()`](https://rdrr.io/r/graphics/plot.default.html) and
+  [`ggplot2::autoplot()`](https://ggplot2.tidyverse.org/reference/autoplot.html)
+  draw roots, AR, TJ-AR and ET-AR forecasts, and lead-time results. The
+  two draw the same chart.
+  [`plot_ar()`](https://jonpayneea.github.io/reach.postproc/reference/plot_ar.md)
+  and
+  [`plot_lead_times()`](https://jonpayneea.github.io/reach.postproc/reference/plot_lead_times.md)
+  remain, and return what `autoplot()` does.
+- [`as.data.frame()`](https://rdrr.io/r/base/as.data.frame.html) gives
+  the table of any result that holds one.
+- Needs `reach.viz` 0.4.0 and ggplot2 4.0.0. No calculation changes.
+
 ## reach.postproc 0.14.0
 
 - The charts are drawn in the `reach.viz` style, which is now needed.

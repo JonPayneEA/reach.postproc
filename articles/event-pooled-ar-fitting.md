@@ -345,13 +345,9 @@ fit_ar_from_events(
   minimum_useful_decay_time = 0, maximum_decay_time = Inf,
   oscillation_ratio = 0, permitted_orders = 2L
 )
-#> <reach.postproc::ARParameterSet>
-#>  @ coefficients   : Named num [1:2] 1.08 -0.336
-#>  .. - attr(*, "names")= chr [1:2] "a_1" "a_2"
-#>  @ order          : int 2
-#>  @ sign_convention: chr "Deltares"
-#>  @ order_tolerance: num 1e-08
-#>  @ label          : chr "Event-pooled AR fit"
+#> AR parameter set: Event-pooled AR fit, AR(2)
+#>   a_1 = 1.08003, a_2 = -0.336082 (Deltares signs)
+#>   Fitted to 16 events, 968 rows, weighting "variance"
 ```
 
 Passed without `strict = TRUE`, the same arguments are silently

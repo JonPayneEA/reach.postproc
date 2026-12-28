@@ -59,7 +59,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">reach.postproc</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.14.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.15.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -130,18 +130,9 @@ the additive form of <a href="ARMAParameterSet.html">ARMAParameterSet</a>. Trail
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="fu">arma_parameters</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.8</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.3</span><span class="op">)</span>, label <span class="op">=</span> <span class="st">"ARMA(1,1)"</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;reach.postproc::ARMAParameterSet&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  @ ar   : &lt;reach.postproc::ARParameterSet&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  .. @ coefficients   : Named num 0.8</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  .. .. - attr(*, "names")= chr "a_1"</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  .. @ order          : int 1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  .. @ sign_convention: chr "Deltares"</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  .. @ order_tolerance: num 1e-08</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  .. @ label          : chr "ARMA(1,1)"</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  @ ma   : Named num 0.3</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  .. - attr(*, "names")= chr "b_1"</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  @ label: chr "ARMA(1,1)"</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  @ fit  : list()</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> ARMA parameter set: ARMA(1,1), ARMA(1, 1)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   AR: a_1 = 0.8 (Deltares signs)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   MA: b_1 = 0.3</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

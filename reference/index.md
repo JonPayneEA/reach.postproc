@@ -90,6 +90,11 @@
   : Compare TJ-AR sensitivity across jump sizes
 - [`plot_lead_times()`](https://jonpayneea.github.io/reach.postproc/reference/plot_lead_times.md)
   : Plot fixed lead-time observations, simulations and updates
+- [`plot(`*`<tj_ar_forecast>`*`)`](https://jonpayneea.github.io/reach.postproc/reference/plot_methods.md)
+  [`autoplot(`*`<tj_ar_forecast>`*`)`](https://jonpayneea.github.io/reach.postproc/reference/plot_methods.md)
+  [`plot(`*`<et_ar_forecast>`*`)`](https://jonpayneea.github.io/reach.postproc/reference/plot_methods.md)
+  [`autoplot(`*`<et_ar_forecast>`*`)`](https://jonpayneea.github.io/reach.postproc/reference/plot_methods.md)
+  : Plot roots and forecasts
 - [`plot_single_origin_update()`](https://jonpayneea.github.io/reach.postproc/reference/plot_single_origin_update.md)
   : Plot a single-origin AR update against observed and simulated series
 - [`rainfall_accumulation_trigger()`](https://jonpayneea.github.io/reach.postproc/reference/rainfall_accumulation_trigger.md)

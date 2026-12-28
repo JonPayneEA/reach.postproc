@@ -75,13 +75,8 @@ response_time_steps_from_tp(time_to_peak = 12, time_step_minutes = 15)
 event_ar_parameters(
   response_time_steps = response_time_steps_from_tp(12, time_step_minutes = 15)
 )
-#> <reach.postproc::ARParameterSet>
-#>  @ coefficients   : Named num [1:3] 1.7547 -0.7183 -0.0402
-#>  .. - attr(*, "names")= chr [1:3] "a_1" "a_2" "a_3"
-#>  @ order          : int 3
-#>  @ sign_convention: chr "Deltares"
-#>  @ order_tolerance: num 1e-10
-#>  @ label          : chr "ET-AR event parameters"
+#> AR parameter set: ET-AR event parameters, AR(3)
+#>   a_1 = 1.75474, a_2 = -0.718295, a_3 = -0.0402348 (Deltares signs)
 
 # From FEH catchment descriptors, rather than a guessed time-to-peak:
 catchment_tp <- feh_time_to_peak(

@@ -430,6 +430,15 @@ Keep these limitations in view:
   plots that single-origin update against the observed and simulated
   series.
 
+### Any result
+
+- Printing one shows a short summary.
+- [`plot()`](https://rdrr.io/r/graphics/plot.default.html) and
+  [`ggplot2::autoplot()`](https://ggplot2.tidyverse.org/reference/autoplot.html)
+  draw roots, AR, TJ-AR and ET-AR forecasts, and lead-time results.
+- [`as.data.frame()`](https://rdrr.io/r/base/as.data.frame.html) gives
+  the table of a result that holds one.
+
 ### Result accessors
 
 - [`root_table()`](https://jonpayneea.github.io/reach.postproc/reference/root_table.md)

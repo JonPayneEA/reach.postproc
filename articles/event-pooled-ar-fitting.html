@@ -72,7 +72,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">reach.postproc</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.14.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.15.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -440,13 +440,9 @@ instance, to work with criteria other than the defaults:</p>
 <span>  minimum_useful_decay_time <span class="op">=</span> <span class="fl">0</span>, maximum_decay_time <span class="op">=</span> <span class="cn">Inf</span>,</span>
 <span>  oscillation_ratio <span class="op">=</span> <span class="fl">0</span>, permitted_orders <span class="op">=</span> <span class="fl">2L</span></span>
 <span><span class="op">)</span></span>
-<span><span class="co">#&gt; &lt;reach.postproc::ARParameterSet&gt;</span></span>
-<span><span class="co">#&gt;  @ coefficients   : Named num [1:2] 1.08 -0.336</span></span>
-<span><span class="co">#&gt;  .. - attr(*, "names")= chr [1:2] "a_1" "a_2"</span></span>
-<span><span class="co">#&gt;  @ order          : int 2</span></span>
-<span><span class="co">#&gt;  @ sign_convention: chr "Deltares"</span></span>
-<span><span class="co">#&gt;  @ order_tolerance: num 1e-08</span></span>
-<span><span class="co">#&gt;  @ label          : chr "Event-pooled AR fit"</span></span></code></pre></div>
+<span><span class="co">#&gt; AR parameter set: Event-pooled AR fit, AR(2)</span></span>
+<span><span class="co">#&gt;   a_1 = 1.08003, a_2 = -0.336082 (Deltares signs)</span></span>
+<span><span class="co">#&gt;   Fitted to 16 events, 968 rows, weighting "variance"</span></span></code></pre></div>
 <p>Passed without <code>strict = TRUE</code>, the same arguments are
 silently irrelevant to the fit, so they are instead flagged with a
 warning rather than doing nothing unannounced.</p>

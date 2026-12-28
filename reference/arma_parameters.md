@@ -44,16 +44,7 @@ An
 
 ``` r
 arma_parameters(c(0.8), c(0.3), label = "ARMA(1,1)")
-#> <reach.postproc::ARMAParameterSet>
-#>  @ ar   : <reach.postproc::ARParameterSet>
-#>  .. @ coefficients   : Named num 0.8
-#>  .. .. - attr(*, "names")= chr "a_1"
-#>  .. @ order          : int 1
-#>  .. @ sign_convention: chr "Deltares"
-#>  .. @ order_tolerance: num 1e-08
-#>  .. @ label          : chr "ARMA(1,1)"
-#>  @ ma   : Named num 0.3
-#>  .. - attr(*, "names")= chr "b_1"
-#>  @ label: chr "ARMA(1,1)"
-#>  @ fit  : list()
+#> ARMA parameter set: ARMA(1,1), ARMA(1, 1)
+#>   AR: a_1 = 0.8 (Deltares signs)
+#>   MA: b_1 = 0.3
 ```

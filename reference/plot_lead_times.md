@@ -47,6 +47,4 @@ result <- fixed_lead_ar(
   default_ar_parameters(), aligned, c(30, 60)
 )
 plot_lead_times(result)
-#> Warning: Removed 10 rows containing missing values or values outside the scale range
-#> (`geom_line()`).
 ```

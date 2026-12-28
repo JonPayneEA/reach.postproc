@@ -59,7 +59,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">reach.postproc</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.14.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.15.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -85,6 +85,15 @@
       <small>Source: <a href="https://github.com/JonPayneEA/reach.postproc/blob/master/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.15.0" id="reachpostproc-0150">reach.postproc 0.15.0<a class="anchor" aria-label="anchor" href="#reachpostproc-0150"></a></h2>
+<ul><li>Every result prints a short summary in place of its internals: parameter sets, roots, assessments, forecasts, aligned series, lead-time results, and ET-AR triggers and configurations.</li>
+<li>
+<code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code> and <code><a href="https://ggplot2.tidyverse.org/reference/autoplot.html" class="external-link">ggplot2::autoplot()</a></code> draw roots, AR, TJ-AR and ET-AR forecasts, and lead-time results. The two draw the same chart. <code><a href="../reference/plot_ar.html">plot_ar()</a></code> and <code><a href="../reference/plot_lead_times.html">plot_lead_times()</a></code> remain, and return what <code>autoplot()</code> does.</li>
+<li>
+<code><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame()</a></code> gives the table of any result that holds one.</li>
+<li>Needs <code>reach.viz</code> 0.4.0 and ggplot2 4.0.0. No calculation changes.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.14.0" id="reachpostproc-0140">reach.postproc 0.14.0<a class="anchor" aria-label="anchor" href="#reachpostproc-0140"></a></h2>
 <ul><li>The charts are drawn in the <code>reach.viz</code> style, which is now needed. Observed is black, simulated blue and updated orange, as in the other packages. No result changes.</li>
