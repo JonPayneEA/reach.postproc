@@ -26,14 +26,15 @@
 
 # The verdict on a root: the usual green, amber and red, as in reach.rate. Each also has a shape
 # of its own, so it does not rest on colour.
+.verdicts <- function() {
+  data.frame(name = c("Stable", "Marginal", "Unstable"),
+             colour = c("#2E7D32", "#B26A00", "#B3261E"), shape = c(16, 17, 15))
+}
+
 .status_scales <- function() {
-  verdict <- c("Stable", "Marginal", "Unstable")
-  list(
-    ggplot2::scale_colour_manual(
-      values = stats::setNames(c("#2E7D32", "#B26A00", "#B3261E"), verdict), limits = verdict),
-    ggplot2::scale_shape_manual(
-      values = stats::setNames(c(16, 17, 15), verdict), limits = verdict)
-  )
+  v <- .verdicts()
+  list(ggplot2::scale_colour_manual(values = stats::setNames(v$colour, v$name), limits = v$name),
+       ggplot2::scale_shape_manual(values = stats::setNames(v$shape, v$name), limits = v$name))
 }
 
 # Lead times or jumps, in order. They leave out the blue of the simulated flow, which is drawn
@@ -49,3 +50,10 @@
   list(ggplot2::scale_colour_manual(values = stats::setNames(colour, values), breaks = values),
        ggplot2::scale_linetype_manual(values = stats::setNames(lty, values), breaks = values))
 }
+
+# One series of a chart, and the two ways to draw a chart's description.
+.layer <- function(...) reach.viz::flood_layer(...)
+
+.draw_base <- function(spec) reach.viz::flood_draw(spec)
+
+.draw_gg <- function(spec) reach.viz::flood_ggplot(spec)
