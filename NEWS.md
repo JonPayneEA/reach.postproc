@@ -1,3 +1,13 @@
+# reach.postproc 0.15.1
+
+## Bug fixes
+- `fit_ar_from_events()` left the event weights in the residual standard error it records as
+  `fit_residual_se`, so with `weighting = "variance"` (the default) or `"equal_event"` it was far
+  too small. It is now in the units of the errors, as `fit_arma_from_events()` gives it. The
+  coefficients were not affected. Fit again before quoting the figure.
+- `plot_lead_times()` ignored `common_period_only`. By default the chart now covers only the period
+  when every lead has an update, as its help said. `plot()` and `autoplot()` take it too.
+
 # reach.postproc 0.15.0
 
 - Every result prints a short summary in place of its internals: parameter sets, roots,

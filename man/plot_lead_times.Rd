@@ -15,7 +15,8 @@ as the forecast series.}
 
 \item{common_period_only}{Logical. When \code{TRUE}, trim the display to the period
 where every requested lead has a calculated update. This supports fair
-visual comparison across leads.}
+visual comparison across leads. If there is no such period, everything is
+drawn, with a warning.}
 }
 \value{
 A \code{ggplot} object that can be printed, modified or saved with

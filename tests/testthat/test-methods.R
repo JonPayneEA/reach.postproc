@@ -37,8 +37,9 @@ test_that("parameter sets print their coefficients and fit", {
   events <- lapply(1:3, function(i) as.numeric(stats::arima.sim(list(ar = 0.7), 100)))
   # 100 values give 99 rows for each event at order 1.
   fitted <- function(w) shown(fit_ar_from_events(events, order = 1L, weighting = w))[3]
-  expect_equal(fitted("variance"), "  Fitted to 3 events, 297 rows, weighting \"variance\"")
-  expect_match(fitted("none"), "weighting \"none\"; residual standard error [01]\\.")
+  # The series are made with innovations of standard deviation 1.
+  expect_match(fitted("variance"), paste0("  Fitted to 3 events, 297 rows, weighting \"variance\"; ",
+                                          "residual standard error (0\\.9|1\\.[01])"))
   expect_match(shown(fit_arma_from_events(events, 1L, 0L))[3], "3 events, 297 rows")
 })
 
@@ -151,4 +152,17 @@ test_that("a result that holds a table gives a copy of it", {
   data.table::set(d, j = "updated", value = 0)
   # 1 plus errors of 0.5, 0.125 and 0.03125.
   expect_equal(r$switched$series$updated, c(1.5, 1.125, 1.03125))
+})
+
+test_that("lead times are drawn over the period every lead covers, unless told otherwise", {
+  # An AR(1) needs one earlier error, so the updates start one and two steps in: at rows 2 and 3.
+  leads <- results()$leads
+  start <- function(...) as.numeric(min(ggplot2::layer_data(plot_lead_times(leads, ...), 1)$x))
+  expect_equal(start(), as.numeric(time[3]))
+  expect_equal(start(common_period_only = FALSE), as.numeric(time[1]))
+  one <- ggplot2::autoplot(leads, common_period_only = FALSE)
+  expect_equal(as.numeric(min(ggplot2::layer_data(one, 1)$x)), as.numeric(time[1]))
+  # Twenty steps ahead has no update in ten rows.
+  none <- fixed_lead_ar(half(), steady_error(), c(15, 300))
+  expect_warning(plot_lead_times(none), "no time when every lead has an update")
 })

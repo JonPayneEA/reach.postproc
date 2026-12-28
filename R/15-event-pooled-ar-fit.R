@@ -324,7 +324,9 @@ fit_ar_from_events <- function(events,
   attr(parameters, "fit_weighting")    <- weighting
   attr(parameters, "fit_total_rows")   <- nrow(x_all)
   attr(parameters, "fit_n_events")     <- length(events)
-  attr(parameters, "fit_residual_se")  <- sqrt(sum(w_all * fit$residuals^2) / (nrow(x_all) - order))
+  # The weighted mean square, so the weights cancel and it stays in the units of the errors.
+  mean_square <- sum(w_all * fit$residuals^2) / sum(w_all)
+  attr(parameters, "fit_residual_se")  <- sqrt(mean_square * nrow(x_all) / (nrow(x_all) - order))
   attr(parameters, "fit_per_event")    <- per_event
 
   # Opt-in governance gate: reuses assess() -- the same single criteria
