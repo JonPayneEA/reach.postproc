@@ -24,8 +24,8 @@
 #' | [fixed_lead_ar()], [fixed_lead_arma()] | observed, simulated and the update at each lead |
 #'
 #' The first and last also take the arguments of [plot_ar()] and [plot_lead_times()]:
-#' `root_definition`, `show_labels` and `maximum_plot_limit` for roots, and `thresholds` for lead
-#' times.
+#' `root_definition`, `show_labels` and `maximum_plot_limit` for roots, and `thresholds` and
+#' `common_period_only` for lead times.
 #'
 #' @param x An object made by one of the functions above.
 #' @param object The same, for `autoplot()`.
@@ -195,8 +195,8 @@ autoplot.et_ar_forecast <- function(object, ...) .draw_gg(.event_spec(object))
 
 # Fixed lead times -------------------------------------------------------------
 
-.lead_spec <- function(x, thresholds = NULL) {
-  d <- x@series
+.lead_spec <- function(x, thresholds = NULL, common_period_only = TRUE) {
+  d <- if (common_period_only) .common_period(x@series) else x@series
   leads <- sort(unique(d$lead_time_minutes))
   style <- .group_style(length(leads))
   first <- d[d$lead_time_minutes == leads[1L], ]
@@ -219,11 +219,27 @@ autoplot.et_ar_forecast <- function(object, ...) .draw_gg(.event_spec(object))
     legend = c("observed", "simulated", paste0("t-", leads)))
 }
 
-S7::method(.s7_plot, ARLeadTimeResult) <- function(x, ..., thresholds = NULL) {
-  .draw_base(.lead_spec(x, thresholds))
+# The rows from the first to the last time that every lead has an update.
+.common_period <- function(d) {
+  leads <- length(unique(d$lead_time_minutes))
+  updated <- table(as.numeric(d$date_time[!is.na(d$updated)]))
+  covered <- as.numeric(names(updated)[updated == leads])
+  if (!length(covered)) {
+    warning("There is no time when every lead has an update, so the whole period is drawn.",
+            call. = FALSE)
+    return(d)
+  }
+  at <- as.numeric(d$date_time)
+  d[at >= min(covered) & at <= max(covered), ]
+}
+
+S7::method(.s7_plot, ARLeadTimeResult) <- function(x, ..., thresholds = NULL,
+                                                   common_period_only = TRUE) {
+  .draw_base(.lead_spec(x, thresholds, common_period_only))
   invisible(x)
 }
 
-S7::method(.s7_autoplot, ARLeadTimeResult) <- function(object, ..., thresholds = NULL) {
-  .draw_gg(.lead_spec(object, thresholds))
+S7::method(.s7_autoplot, ARLeadTimeResult) <- function(object, ..., thresholds = NULL,
+                                                       common_period_only = TRUE) {
+  .draw_gg(.lead_spec(object, thresholds, common_period_only))
 }

@@ -40,8 +40,8 @@
 
 
 The first and last also take the arguments of \code{\link[=plot_ar]{plot_ar()}} and \code{\link[=plot_lead_times]{plot_lead_times()}}:
-\code{root_definition}, \code{show_labels} and \code{maximum_plot_limit} for roots, and \code{thresholds} for lead
-times.
+\code{root_definition}, \code{show_labels} and \code{maximum_plot_limit} for roots, and \code{thresholds} and
+\code{common_period_only} for lead times.
 }
 \examples{
 plot(roots(default_ar_parameters()))

@@ -188,3 +188,15 @@ test_that("fit_ar_from_events output composes with roots() and assess()", {
   assessment <- assess(fitted, permitted_orders = c(2L, 3L))
   expect_true(is.logical(assessment@passed))
 })
+
+test_that("the residual standard error is in the units of the errors, however weighted", {
+  set.seed(3)
+  events <- lapply(1:4, function(i) as.numeric(stats::arima.sim(list(ar = 0.7), 60)))
+  se <- function(x, w) attr(fit_ar_from_events(x, order = 1L, weighting = w), "fit_residual_se")
+  # Events of one length get equal weights either way, so the two fits are the same.
+  expect_equal(se(events, "equal_event"), se(events, "none"))
+  # Errors ten times as large have a residual error ten times as large.
+  for (w in c("variance", "equal_event", "none")) {
+    expect_equal(se(lapply(events, `*`, 10), w), 10 * se(events, w))
+  }
+})

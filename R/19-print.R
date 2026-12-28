@@ -59,10 +59,9 @@
   }
 }
 
-.say_fit <- function(weighting, events, rows, residual_se = NULL) {
-  .say("  Fitted to %s, %s, weighting \"%s\"%s", .count(events, "event"), .count(rows, "row"),
-       weighting,
-       if (is.null(residual_se)) "" else paste("; residual standard error", .num(residual_se)))
+.say_fit <- function(weighting, events, rows, residual_se) {
+  .say("  Fitted to %s, %s, weighting \"%s\"; residual standard error %s",
+       .count(events, "event"), .count(rows, "row"), weighting, .num(residual_se))
 }
 
 .plain_table <- function(x) as.data.frame(data.table::copy(x))
@@ -74,11 +73,7 @@ S7::method(.s7_print, ARParameterSet) <- function(x, ...) {
   .say("  %s (%s signs)", .ar_values(x), x@sign_convention)
   rows <- attr(x, "fit_total_rows")
   if (!is.null(rows)) {
-    # The weights are still in this residual standard error, so without them alone is it in the
-    # units of the errors.
-    weighting <- attr(x, "fit_weighting")
-    .say_fit(weighting, attr(x, "fit_n_events"), rows,
-             if (identical(weighting, "none")) attr(x, "fit_residual_se"))
+    .say_fit(attr(x, "fit_weighting"), attr(x, "fit_n_events"), rows, attr(x, "fit_residual_se"))
   }
   invisible(x)
 }

@@ -122,7 +122,8 @@ S7::method(plot_ar, ARForecast) <- function(x, ...) .draw_gg(.error_spec(x@serie
 #'   as the forecast series.
 #' @param common_period_only Logical. When `TRUE`, trim the display to the period
 #'   where every requested lead has a calculated update. This supports fair
-#'   visual comparison across leads.
+#'   visual comparison across leads. If there is no such period, everything is
+#'   drawn, with a warning.
 #'
 #' @returns A `ggplot` object that can be printed, modified or saved with
 #'   `ggplot2::ggsave()`.
@@ -142,5 +143,5 @@ S7::method(plot_ar, ARForecast) <- function(x, ...) .draw_gg(.error_spec(x@serie
 #' plot_lead_times(result)
 #' @export
 plot_lead_times <- function(x, thresholds = NULL, common_period_only = TRUE) {
-  .draw_gg(.lead_spec(x, thresholds))
+  .draw_gg(.lead_spec(x, thresholds, common_period_only))
 }
