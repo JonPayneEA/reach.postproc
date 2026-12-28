@@ -25,7 +25,8 @@ plot_lead_times(x, thresholds = NULL, common_period_only = TRUE)
 
   Logical. When `TRUE`, trim the display to the period where every
   requested lead has a calculated update. This supports fair visual
-  comparison across leads.
+  comparison across leads. If there is no such period, everything is
+  drawn, with a warning.
 
 ## Value
 

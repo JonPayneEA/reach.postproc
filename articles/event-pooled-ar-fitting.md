@@ -347,7 +347,7 @@ fit_ar_from_events(
 )
 #> AR parameter set: Event-pooled AR fit, AR(2)
 #>   a_1 = 1.08003, a_2 = -0.336082 (Deltares signs)
-#>   Fitted to 16 events, 968 rows, weighting "variance"
+#>   Fitted to 16 events, 968 rows, weighting "variance"; residual standard error 1.101
 ```
 
 Passed without `strict = TRUE`, the same arguments are silently

@@ -59,7 +59,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">reach.postproc</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.15.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.15.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -85,6 +85,16 @@
       <small>Source: <a href="https://github.com/JonPayneEA/reach.postproc/blob/master/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.15.1" id="reachpostproc-0151">reach.postproc 0.15.1<a class="anchor" aria-label="anchor" href="#reachpostproc-0151"></a></h2>
+<div class="section level3">
+<h3 id="bug-fixes-0-15-1">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-0-15-1"></a></h3>
+<ul><li>
+<code><a href="../reference/fit_ar_from_events.html">fit_ar_from_events()</a></code> left the event weights in the residual standard error it records as <code>fit_residual_se</code>, so with <code>weighting = "variance"</code> (the default) or <code>"equal_event"</code> it was far too small. It is now in the units of the errors, as <code><a href="../reference/fit_arma_from_events.html">fit_arma_from_events()</a></code> gives it. The coefficients were not affected. Fit again before quoting the figure.</li>
+<li>
+<code><a href="../reference/plot_lead_times.html">plot_lead_times()</a></code> ignored <code>common_period_only</code>. By default the chart now covers only the period when every lead has an update, as its help said. <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code> and <code>autoplot()</code> take it too.</li>
+</ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.15.0" id="reachpostproc-0150">reach.postproc 0.15.0<a class="anchor" aria-label="anchor" href="#reachpostproc-0150"></a></h2>
 <ul><li>Every result prints a short summary in place of its internals: parameter sets, roots, assessments, forecasts, aligned series, lead-time results, and ET-AR triggers and configurations.</li>

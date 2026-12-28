@@ -55,7 +55,7 @@ The first and last also take the arguments of
 and
 [`plot_lead_times()`](https://jonpayneea.github.io/reach.postproc/reference/plot_lead_times.md):
 `root_definition`, `show_labels` and `maximum_plot_limit` for roots, and
-`thresholds` for lead times.
+`thresholds` and `common_period_only` for lead times.
 
 ## Examples
 
