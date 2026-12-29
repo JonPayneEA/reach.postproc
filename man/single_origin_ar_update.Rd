@@ -21,14 +21,15 @@ table with \code{date_time}, \code{observed} and \code{simulated} columns.}
 \item{origin}{The forecast origin: either a single \code{POSIXct} matching one
 row of \code{data}'s \code{date_time} column, or a single positive integer row
 index. This is the first row the projection fills in; the \code{order}
-rows immediately before it supply the seed errors (observed minus
+steps immediately before it supply the seed errors (observed minus
 simulated), newest first, exactly as \code{initial_errors} is supplied
 elsewhere in this package.}
 
 \item{lower_limit}{Optional scalar lower bound applied to the displayed
 update, as in \code{\link[=apply_ar_update]{apply_ar_update()}}.}
 
-\item{time_step_minutes}{Minutes represented by one model timestep.}
+\item{time_step_minutes}{Minutes represented by one model timestep. The data must step by it;
+the projection runs on across any steps they lack.}
 }
 \value{
 A \code{data.table} with one row per row of \code{data}: \code{date_time},

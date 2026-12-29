@@ -1,3 +1,21 @@
+# reach.postproc 0.16.0
+
+## Bug fixes
+- **Lead times are lengths of time, not numbers of rows.** `fixed_lead_ar()`, `fixed_lead_arma()` and
+  `single_origin_ar_update()` counted rows, so after a gap they used errors older than the lead
+  time: with 5 hours of observations missing, a "1 hour" update started from an error 6 hours old.
+  They now put the series on every model step first, and a step that is missing is missing. Scores
+  over a record with gaps change. An aligned series leaves out rows with no observation unless
+  `join = "full"`, so most real records were affected.
+- Data that do not step by `time_step_minutes` are refused. Hourly data used to be scored as if
+  they were 15-minute.
+- `fixed_lead_ar(method = "roots")` works the projection out from the roots, as its help said. It
+  returned the recurrence with another name on it.
+- `score_lead_times()` returns the `metrics` asked for, with `"maximum_absolute_error"` and
+  `"outperformance_rate"` now among them. The default gives the same table as before.
+- `align_forecast_series(duplicate_action = "mean")` gives `NA`, not `NaN`, where every duplicate is
+  missing.
+
 # reach.postproc 0.15.1
 
 ## Bug fixes

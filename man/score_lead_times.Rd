@@ -10,9 +10,9 @@ score_lead_times(x, metrics = c("mae", "rmse", "bias"))
 \item{x}{A fixed lead-time result from \code{\link[=fixed_lead_ar]{fixed_lead_ar()}} or a compatible long
 table containing \code{lead_time_minutes}, \code{observed}, \code{simulated} and \code{updated}.}
 
-\item{metrics}{Character vector of requested metrics where supported. Common
-choices include \code{"mae"}, \code{"rmse"}, \code{"bias"},
-\code{"maximum_absolute_error"} and \code{"outperformance_rate"}.}
+\item{metrics}{Metrics to return: any of \code{"mae"}, \code{"rmse"}, \code{"bias"},
+\code{"maximum_absolute_error"} and \code{"outperformance_rate"}, the share of rows where the
+update is nearer the observation than the simulation is.}
 }
 \value{
 One-row-per-lead \code{data.table} of performance metrics. Positive MAE
