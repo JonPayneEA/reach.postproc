@@ -43,7 +43,9 @@ fixed_lead_arma(
 
 - time_step_minutes:
 
-  Minutes represented by one model timestep.
+  Minutes represented by one model timestep. The data must step by it;
+  steps they lack count as missing, so a lead time stays that long
+  across a gap.
 
 - ma_parameters:
 

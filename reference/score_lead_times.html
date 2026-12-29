@@ -61,7 +61,7 @@ forecast lead."><script type="module">
 
     <a class="navbar-brand me-2" href="../index.html">reach.postproc</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.15.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.16.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -108,9 +108,9 @@ table containing <code>lead_time_minutes</code>, <code>observed</code>, <code>si
 
 
 <dt id="arg-metrics">metrics<a class="anchor" aria-label="anchor" href="#arg-metrics"></a></dt>
-<dd><p>Character vector of requested metrics where supported. Common
-choices include <code>"mae"</code>, <code>"rmse"</code>, <code>"bias"</code>,
-<code>"maximum_absolute_error"</code> and <code>"outperformance_rate"</code>.</p></dd>
+<dd><p>Metrics to return: any of <code>"mae"</code>, <code>"rmse"</code>, <code>"bias"</code>,
+<code>"maximum_absolute_error"</code> and <code>"outperformance_rate"</code>, the share of rows where the
+update is nearer the observation than the simulation is.</p></dd>
 
 </dl></div>
     <div class="section level2">

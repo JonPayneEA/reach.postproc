@@ -36,7 +36,9 @@ fixed_lead_ar(
 
 - time_step_minutes:
 
-  Minutes represented by one model timestep.
+  Minutes represented by one model timestep. The data must step by it;
+  steps they lack count as missing, so a lead time stays that long
+  across a gap.
 
 - lower_limit:
 
@@ -45,7 +47,8 @@ fixed_lead_ar(
 - method:
 
   Calculation method. `"recurrence"` is the production route. `"roots"`
-  provides an independent mathematical comparison where supported.
+  works the same projection out from the characteristic roots, as an
+  independent check; it needs the roots to differ from one another.
 
 - metadata:
 

@@ -61,7 +61,7 @@ it always started a fixed number of minutes earlier."><script type="module">
 
     <a class="navbar-brand me-2" href="../index.html">reach.postproc</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.15.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.16.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -125,7 +125,8 @@ exact multiple of <code>time_step_minutes</code>.</p></dd>
 
 
 <dt id="arg-time-step-minutes">time_step_minutes<a class="anchor" aria-label="anchor" href="#arg-time-step-minutes"></a></dt>
-<dd><p>Minutes represented by one model timestep.</p></dd>
+<dd><p>Minutes represented by one model timestep. The data must step by it;
+steps they lack count as missing, so a lead time stays that long across a gap.</p></dd>
 
 
 <dt id="arg-lower-limit">lower_limit<a class="anchor" aria-label="anchor" href="#arg-lower-limit"></a></dt>
@@ -134,7 +135,8 @@ exact multiple of <code>time_step_minutes</code>.</p></dd>
 
 <dt id="arg-method">method<a class="anchor" aria-label="anchor" href="#arg-method"></a></dt>
 <dd><p>Calculation method. <code>"recurrence"</code> is the production route.
-<code>"roots"</code> provides an independent mathematical comparison where supported.</p></dd>
+<code>"roots"</code> works the same projection out from the characteristic roots, as an independent
+check; it needs the roots to differ from one another.</p></dd>
 
 
 <dt id="arg-metadata">metadata<a class="anchor" aria-label="anchor" href="#arg-metadata"></a></dt>

@@ -67,7 +67,7 @@ answers a different question (see Details)."><script type="module">
 
     <a class="navbar-brand me-2" href="../index.html">reach.postproc</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.15.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.16.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -130,7 +130,7 @@ table with <code>date_time</code>, <code>observed</code> and <code>simulated</co
 <dd><p>The forecast origin: either a single <code>POSIXct</code> matching one
 row of <code>data</code>'s <code>date_time</code> column, or a single positive integer row
 index. This is the first row the projection fills in; the <code>order</code>
-rows immediately before it supply the seed errors (observed minus
+steps immediately before it supply the seed errors (observed minus
 simulated), newest first, exactly as <code>initial_errors</code> is supplied
 elsewhere in this package.</p></dd>
 
@@ -141,7 +141,8 @@ update, as in <code><a href="apply_ar_update.html">apply_ar_update()</a></code>.
 
 
 <dt id="arg-time-step-minutes">time_step_minutes<a class="anchor" aria-label="anchor" href="#arg-time-step-minutes"></a></dt>
-<dd><p>Minutes represented by one model timestep.</p></dd>
+<dd><p>Minutes represented by one model timestep. The data must step by it;
+the projection runs on across any steps they lack.</p></dd>
 
 </dl></div>
     <div class="section level2">

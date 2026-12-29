@@ -20,9 +20,10 @@ score_lead_times(x, metrics = c("mae", "rmse", "bias"))
 
 - metrics:
 
-  Character vector of requested metrics where supported. Common choices
-  include `"mae"`, `"rmse"`, `"bias"`, `"maximum_absolute_error"` and
-  `"outperformance_rate"`.
+  Metrics to return: any of `"mae"`, `"rmse"`, `"bias"`,
+  `"maximum_absolute_error"` and `"outperformance_rate"`, the share of
+  rows where the update is nearer the observation than the simulation
+  is.
 
 ## Value
 

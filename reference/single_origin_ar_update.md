@@ -35,7 +35,7 @@ single_origin_ar_update(
 
   The forecast origin: either a single `POSIXct` matching one row of
   `data`'s `date_time` column, or a single positive integer row index.
-  This is the first row the projection fills in; the `order` rows
+  This is the first row the projection fills in; the `order` steps
   immediately before it supply the seed errors (observed minus
   simulated), newest first, exactly as `initial_errors` is supplied
   elsewhere in this package.
@@ -47,7 +47,8 @@ single_origin_ar_update(
 
 - time_step_minutes:
 
-  Minutes represented by one model timestep.
+  Minutes represented by one model timestep. The data must step by it;
+  the projection runs on across any steps they lack.
 
 ## Value
 

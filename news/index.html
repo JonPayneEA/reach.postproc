@@ -59,7 +59,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">reach.postproc</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.15.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.16.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -85,6 +85,21 @@
       <small>Source: <a href="https://github.com/JonPayneEA/reach.postproc/blob/master/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.16.0" id="reachpostproc-0160">reach.postproc 0.16.0<a class="anchor" aria-label="anchor" href="#reachpostproc-0160"></a></h2>
+<div class="section level3">
+<h3 id="bug-fixes-0-16-0">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-0-16-0"></a></h3>
+<ul><li>
+<strong>Lead times are lengths of time, not numbers of rows.</strong> <code><a href="../reference/fixed_lead_ar.html">fixed_lead_ar()</a></code>, <code><a href="../reference/fixed_lead_arma.html">fixed_lead_arma()</a></code> and <code><a href="../reference/single_origin_ar_update.html">single_origin_ar_update()</a></code> counted rows, so after a gap they used errors older than the lead time: with 5 hours of observations missing, a “1 hour” update started from an error 6 hours old. They now put the series on every model step first, and a step that is missing is missing. Scores over a record with gaps change. An aligned series leaves out rows with no observation unless <code>join = "full"</code>, so most real records were affected.</li>
+<li>Data that do not step by <code>time_step_minutes</code> are refused. Hourly data used to be scored as if they were 15-minute.</li>
+<li>
+<code>fixed_lead_ar(method = "roots")</code> works the projection out from the roots, as its help said. It returned the recurrence with another name on it.</li>
+<li>
+<code><a href="../reference/score_lead_times.html">score_lead_times()</a></code> returns the <code>metrics</code> asked for, with <code>"maximum_absolute_error"</code> and <code>"outperformance_rate"</code> now among them. The default gives the same table as before.</li>
+<li>
+<code>align_forecast_series(duplicate_action = "mean")</code> gives <code>NA</code>, not <code>NaN</code>, where every duplicate is missing.</li>
+</ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.15.1" id="reachpostproc-0151">reach.postproc 0.15.1<a class="anchor" aria-label="anchor" href="#reachpostproc-0151"></a></h2>
 <div class="section level3">
