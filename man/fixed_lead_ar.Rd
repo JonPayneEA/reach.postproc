@@ -23,12 +23,14 @@ with \code{date_time}, \code{observed} and \code{simulated} columns.}
 \item{lead_times_minutes}{Positive numeric lead times. Every value must be an
 exact multiple of \code{time_step_minutes}.}
 
-\item{time_step_minutes}{Minutes represented by one model timestep.}
+\item{time_step_minutes}{Minutes represented by one model timestep. The data must step by it;
+steps they lack count as missing, so a lead time stays that long across a gap.}
 
 \item{lower_limit}{Optional lower bound applied to the displayed update.}
 
 \item{method}{Calculation method. \code{"recurrence"} is the production route.
-\code{"roots"} provides an independent mathematical comparison where supported.}
+\code{"roots"} works the same projection out from the characteristic roots, as an independent
+check; it needs the roots to differ from one another.}
 
 \item{metadata}{Named list of site, model and event identifiers attached to
 the result.}

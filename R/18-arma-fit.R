@@ -247,25 +247,24 @@ fixed_lead_arma <- function(parameters, data, lead_times_minutes = c(30, 60, 90)
   d <- if (S7::S7_inherits(data, AlignedForecastSeries)) data.table::copy(data@series) else {
     as_dt_copy(data)
   }
-  if (!all(c("date_time", "observed", "simulated") %in% names(d))) {
-    stop_bad_argument("`data` must contain date_time, observed and simulated columns.")
-  }
+  steps <- on_model_steps(d, time_step_minutes)
   if (!length(lead_times_minutes) || any(lead_times_minutes <= 0) ||
       any(lead_times_minutes %% time_step_minutes != 0)) {
     stop_bad_argument("Lead times must be positive timestep multiples.")
   }
-  errors <- d$observed - d$simulated
+  errors <- steps$series$observed - steps$series$simulated
   innovations <- if (length(parts$b)) arma_innovations(errors, parts$ar, parts$b) else NULL
   result <- data.table::rbindlist(lapply(lead_times_minutes, function(minutes) {
     lead <- as.integer(round(minutes / time_step_minutes))
     w <- arma_lead_weights(parts$a, parts$b, lead)
-    correction <- numeric(nrow(d))
+    correction <- numeric(length(errors))
     for (k in seq_along(w$errors)) {
       correction <- correction + w$errors[k] * shift_down(errors, lead + k - 1L)
     }
     for (j in seq_along(w$innovations)) {
       correction <- correction + w$innovations[j] * shift_down(innovations, lead + j - 1L)
     }
+    correction <- correction[steps$rows]
     u <- d$simulated + correction
     v <- if (is.null(lower_limit)) u else pmax(u, lower_limit)
     data.table::data.table(date_time = d$date_time, lead_time_minutes = minutes,

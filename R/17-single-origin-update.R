@@ -56,12 +56,13 @@
 #' @param origin The forecast origin: either a single `POSIXct` matching one
 #'   row of `data`'s `date_time` column, or a single positive integer row
 #'   index. This is the first row the projection fills in; the `order`
-#'   rows immediately before it supply the seed errors (observed minus
+#'   steps immediately before it supply the seed errors (observed minus
 #'   simulated), newest first, exactly as `initial_errors` is supplied
 #'   elsewhere in this package.
 #' @param lower_limit Optional scalar lower bound applied to the displayed
 #'   update, as in [apply_ar_update()].
-#' @param time_step_minutes Minutes represented by one model timestep.
+#' @param time_step_minutes Minutes represented by one model timestep. The data must step by it;
+#'   the projection runs on across any steps they lack.
 #'
 #' @returns A `data.table` with one row per row of `data`: `date_time`,
 #'   `observed`, `simulated`, `ar_error`, `updated_unconstrained` and
@@ -100,9 +101,7 @@ single_origin_ar_update <- function(parameters,
   } else {
     as_dt_copy(data)
   }
-  if (!all(c("date_time", "observed", "simulated") %in% names(d))) {
-    stop_bad_argument("`data` must contain date_time, observed and simulated columns.")
-  }
+  steps <- on_model_steps(d, time_step_minutes)
 
   origin_index <- if (inherits(origin, "POSIXct")) {
     matched <- which(d$date_time == origin)
@@ -123,32 +122,35 @@ single_origin_ar_update <- function(parameters,
   # The seed needs `order` real rows strictly before the origin -- the same
   # requirement forecast_ar()'s initial_errors always carries, just derived
   # here from the aligned series instead of being typed in by hand.
-  if (origin_index <= parameters@order) {
+  start <- steps$rows[origin_index]
+  if (start <= parameters@order) {
     stop_bad_argument(sprintf(
-      "`origin` is row %d, leaving fewer than the %d prior rows the AR order %d seed needs.",
+      "`origin` is row %d, leaving fewer than the %d steps before it that the AR order %d seed needs.",
       origin_index, parameters@order, parameters@order
     ))
   }
 
-  errors <- d$observed - d$simulated
-  seed_index <- (origin_index - 1L):(origin_index - parameters@order) # newest first
+  errors <- steps$series$observed - steps$series$simulated
+  seed_index <- (start - 1L):(start - parameters@order) # newest first
   initial_errors <- errors[seed_index]
   if (anyNA(initial_errors)) {
     stop_bad_argument(
-      "The errors immediately before `origin` contain missing values; cannot seed the AR recurrence."
+      "The errors immediately before `origin` contain missing values or a gap; cannot seed the AR recurrence."
     )
   }
 
-  tail_rows <- origin_index:nrow(d)
+  # The projection runs over every step, and is read off at the rows there are.
+  tail_rows <- which(steps$rows >= start)
+  ahead <- steps$rows[tail_rows] - start + 1L
   projection <- forecast_ar(
     parameters,
     initial_errors = initial_errors,
-    steps = length(tail_rows),
+    steps = max(ahead),
     time_step_minutes = time_step_minutes
   )
   applied <- apply_ar_update(
     simulated = d$simulated[tail_rows],
-    ar_error = projection@series$ar_error,
+    ar_error = projection@series$ar_error[ahead],
     lower_limit = lower_limit,
     time = d$date_time[tail_rows]
   )

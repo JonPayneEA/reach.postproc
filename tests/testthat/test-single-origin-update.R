@@ -47,7 +47,7 @@ test_that("single_origin_ar_update accepts a POSIXct origin matching the date_ti
 test_that("single_origin_ar_update rejects an origin with too little prior history", {
   expect_error(
     single_origin_ar_update(default_ar_parameters(), simple_aligned(), origin = 3L),
-    "fewer than the 3 prior rows"
+    "fewer than the 3 steps before it"
   )
 })
 
