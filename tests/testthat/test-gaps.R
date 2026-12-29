@@ -12,7 +12,8 @@ test_that("a lead time is as long across a gap as anywhere else", {
   whole <- corrections(fixed_lead_ar(persist, align_forecast_series(observed, simulated), 60))
   # With an AR(1) of 1, the update at step k is the error at step k - 4.
   expect_equal(unname(whole), c(rep(NA, 4), 0:55 / 10))
-  for (x in list(fixed_lead_ar(persist, gap(), 60), fixed_lead_arma(arma_parameters(1), gap(), 60))) {
+  for (x in list(fixed_lead_ar(persist, gap(), 60),
+                 fixed_lead_arma(arma_parameters(1), gap(), 60))) {
     held <- corrections(x)
     # Steps 41 to 44 need the errors of steps 37 to 40, which are missing.
     expect_equal(unname(held[21:24]), rep(NA_real_, 4))
