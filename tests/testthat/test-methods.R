@@ -166,3 +166,8 @@ test_that("lead times are drawn over the period every lead covers, unless told o
   none <- fixed_lead_ar(half(), steady_error(), c(15, 300))
   expect_warning(plot_lead_times(none), "no time when every lead has an update")
 })
+
+test_that("autoplot is imported, which S7 before 1.0 needs to install the package", {
+  # S7 0.2 looks the generic up from inside this package; without the import, installing stops.
+  expect_true(exists("autoplot", envir = parent.env(asNamespace("reach.postproc")), inherits = FALSE))
+})

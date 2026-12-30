@@ -17,5 +17,6 @@
 #'
 #' @keywords internal
 #' @import data.table
+#' @importFrom ggplot2 autoplot
 "_PACKAGE"
 .datatable.aware <- TRUE
