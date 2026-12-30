@@ -1,5 +1,12 @@
 # Changelog
 
+## reach.postproc 0.16.1
+
+### Bug fixes
+
+- It installs with S7 before 1.0 again. Installing stopped with “object
+  ‘autoplot’ not found”.
+
 ## reach.postproc 0.16.0
 
 ### Bug fixes
